@@ -163,7 +163,7 @@ class AdminService
 
     public function getFaq(int $id): JsonResponse
     {
-        $faq = Faq::where('id', $id)->first();
+        $faq = Faq::query()->where('id', $id)->first();
         if (!$faq) {
             return $this->errorResponse(null, 'Faq item not found.', 404);
         }
