@@ -34,6 +34,13 @@ Route::prefix('admin')->middleware('auth:sanctum')->group(function (): void {
         Route::get('inbox-messages/{id}', 'getInboxMessage');
         Route::put('inbox-messages/{id}', 'updateInboxMessage');
         Route::post('inbox-messages/{id}/notes', 'addNote');
+          Route::prefix('faq')->group(function () {
+            Route::get('', 'allFaq');
+            Route::post('add', 'addFaq');
+            Route::get('/details/{id}', 'getFaq');
+            Route::put('/update/{id}', 'updateFaq');
+            Route::delete('/delete/{id}', 'deleteFaq');
+        });
     });
 
     Route::controller(CareerBlogManagerController::class)->group(function () {

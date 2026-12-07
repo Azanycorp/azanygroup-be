@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateInboxRequest;
 use App\Services\AdminService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use App\Http\Requests\FaqRequest;
 
 class AdminController extends Controller
 {
@@ -42,5 +43,30 @@ class AdminController extends Controller
     public function addNote(AddNoteRequest $request, int $id): JsonResponse
     {
         return $this->adminService->addNote($request, $id);
+    }
+
+    //Faq Section
+    public function allFaq(Request $request): JsonResponse
+    {
+        return $this->adminService->allFaq($request);
+    }
+
+    public function getFaq(int $id): JsonResponse
+    {
+        return $this->adminService->getFaq($id);
+    }
+
+    public function updateFaq(FaqRequest $request, int $id): JsonResponse
+    {
+        return $this->adminService->updateFaq($request, $id);
+    }
+
+    public function addFaq(FaqRequest $request): JsonResponse
+    {
+        return $this->adminService->addFaq($request);
+    }
+    public function deleteFaq(int $id): JsonResponse
+    {
+        return $this->adminService->deleteFaq($id);
     }
 }
