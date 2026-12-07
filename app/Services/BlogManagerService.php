@@ -24,15 +24,9 @@ class BlogManagerService
                 $search = "%{$request->search}%";
                 $q->where(function ($subQuery) use ($search) {
                     $subQuery->where('title', 'like', $search)
-                        ->orWhere('type', 'like', $search);
+                        ->orWhere('category', 'like', $search);
                 });
-            })
-            ->when(
-                $request->filled('status') && $request->input('status') !== 'all',
-                function ($q) use ($request) {
-                    $q->where('status', $request->input('status'));
-                }
-            );
+            });          
 
         $inbox = $query->latest()->paginate($request->input('per_page', 10));
 
@@ -51,12 +45,21 @@ class BlogManagerService
 
     public function addNewBlog(NewBlogRequest $request, #[CurrentUser()] User $user): JsonResponse
     {
+           $social_image = $request->hasFile('social_image') ? upload_image($request->file('social_image'), 'social_images') : null;
+
+           $cover_image = $request->hasFile('cover_image') ? upload_image($request->file('cover_image'), 'cover_images') : null;
+
         Blog::query()->create([
             'title' => $request->title,
             'short_description' => $request->short_description,
             'author' => $user->name,
             'slug' => Str::slug($request->title),
             'content' => $request->long_description,
+            'tags' => $request->tags,
+            'meta_title' => $request->meta_title,
+            'meta_description' => $request->meta_description,
+            'cover_image' => $cover_image,
+            'social_image' => $social_image,
             'category' => $request->category,
             'is_published' => $request->is_published,
         ]);

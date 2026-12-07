@@ -17,6 +17,11 @@ class NewBlogRequest extends FormRequest
             'title' => ['required', 'string', 'max:255'],
             'short_description' => ['required', 'string'],
             'long_description' => ['required'],
+            'meta_title' => ['required'],
+            'meta_description' => ['required'],
+            'tags' => ['required', 'array'],
+            'social_image' => ['required','image','mimes:jpeg,png,jpg','max:2048'],
+            'cover_image' => ['required','image','mimes:jpeg,png,jpg','max:2048'],
             'is_published' => ['required', 'boolean'],
         ];
     }
