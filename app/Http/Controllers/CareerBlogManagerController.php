@@ -10,6 +10,7 @@ use App\Services\CareerManagerService;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use App\Http\Requests\UpdateBlogRequest;
 
 class CareerBlogManagerController extends Controller
 {
@@ -55,7 +56,7 @@ class CareerBlogManagerController extends Controller
         return $this->blogManagerService->getBlogDetails($id);
     }
 
-    public function updateBlog(NewBlogRequest $request, int $id): JsonResponse
+    public function updateBlog(UpdateBlogRequest $request, int $id): JsonResponse
     {
         return $this->blogManagerService->updateBlog($request, $id);
     }

@@ -15,11 +15,13 @@ class NewBlogRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:255'],
-            'short_description' => ['required', 'string'],
+            'category' => ['required', 'string', 'max:255'],
+            'short_description' => ['required', 'string', 'max:255'],
             'long_description' => ['required'],
-            'meta_title' => ['required'],
-            'meta_description' => ['required'],
+            'meta_title' => ['required', 'max:255'],
+            'meta_description' => ['required', 'max:255'],
             'tags' => ['required', 'array'],
+            'tags.*' => ['required', 'string', 'max:50'],
             'social_image' => ['required','image','mimes:jpeg,png,jpg','max:2048'],
             'cover_image' => ['required','image','mimes:jpeg,png,jpg','max:2048'],
             'is_published' => ['required', 'boolean'],

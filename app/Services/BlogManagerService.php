@@ -12,10 +12,11 @@ use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use App\Http\Requests\UpdateBlogRequest;
 
 class BlogManagerService
 {
-    use CreateActivityLog,HttpResponses;
+    use CreateActivityLog, HttpResponses;
 
     public function allBlogs(Request $request): JsonResponse
     {
@@ -26,7 +27,7 @@ class BlogManagerService
                     $subQuery->where('title', 'like', $search)
                         ->orWhere('category', 'like', $search);
                 });
-            });          
+            });
 
         $inbox = $query->latest()->paginate($request->input('per_page', 10));
 
@@ -36,7 +37,7 @@ class BlogManagerService
     public function getBlogDetails(int $id): JsonResponse
     {
         $blog = Blog::query()->where('id', $id)->first();
-        if (! $blog) {
+        if (!$blog) {
             return $this->errorResponse(null, 'Blog post not found.', 404);
         }
 
@@ -45,15 +46,15 @@ class BlogManagerService
 
     public function addNewBlog(NewBlogRequest $request, #[CurrentUser()] User $user): JsonResponse
     {
-           $social_image = $request->hasFile('social_image') ? upload_image($request->file('social_image'), 'social_images') : null;
+        $social_image = $request->hasFile('social_image') ? upload_image($request->file('social_image'), 'social_images') : null;
 
-           $cover_image = $request->hasFile('cover_image') ? upload_image($request->file('cover_image'), 'cover_images') : null;
+        $cover_image = $request->hasFile('cover_image') ? upload_image($request->file('cover_image'), 'cover_images') : null;
 
         Blog::query()->create([
             'title' => $request->title,
             'short_description' => $request->short_description,
             'author' => $user->name,
-            'slug' => Str::slug($request->title),
+            'slug' => Str::slug($request->title).'-'.Str::random(6),
             'content' => $request->long_description,
             'tags' => $request->tags,
             'meta_title' => $request->meta_title,
@@ -63,21 +64,30 @@ class BlogManagerService
             'category' => $request->category,
             'is_published' => $request->is_published,
         ]);
-        $this->createLog($user, 'Added new blog post with ID: '.Blog::query()->latest()->first()->id);
+        $this->createLog($user, 'Added new blog post with ID: ' . Blog::query()->latest()->first()->id);
 
         return $this->successResponse(null, 'Blog post added successfully.');
     }
 
-    public function updateBlog(NewBlogRequest $request, int $id): JsonResponse
+    public function updateBlog(UpdateBlogRequest $request, int $id): JsonResponse
     {
         $blog = Blog::query()->where('id', $id)->first();
-        if (! $blog) {
+        if (!$blog) {
             return $this->errorResponse(null, 'Blog post not found.', 404);
         }
+        $social_image = $request->hasFile('social_image') ? upload_image($request->file('social_image'), 'social_images') : $blog->social_image;
+
+        $cover_image = $request->hasFile('cover_image') ? upload_image($request->file('cover_image'), 'cover_images') : $blog->cover_image;
+
         $blog->update([
             'title' => $request->title ?? $blog->title,
+            'meta_title' => $request->meta_title ?? $blog->meta_title,
+            'meta_description' => $request->meta_description ?? $blog->meta_description,
+            'tags' => $request->tags ?? $blog->tags,
+            'social_image' => $social_image,
+            'cover_image' => $cover_image,
             'short_description' => $request->short_description ?? $blog->short_description,
-            'slug' => Str::slug($request->title ?? $blog->title),
+            'slug' => Str::slug($request->title ?? $blog->title).'-'.Str::random(6),
             'content' => $request->long_description ?? $blog->content,
             'category' => $request->category ?? $blog->category,
             'is_published' => $request->is_published ?? $blog->is_published,
@@ -91,7 +101,7 @@ class BlogManagerService
     public function deleteBlog(int $id): JsonResponse
     {
         $blog = Blog::query()->where('id', $id)->first();
-        if (! $blog) {
+        if (!$blog) {
             return $this->errorResponse(null, 'Blog post not found.', 404);
         }
 
