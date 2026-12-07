@@ -16,7 +16,7 @@ class NewBlogRequest extends FormRequest
         return [
             'title' => ['required', 'string', 'max:255'],
             'short_description' => ['required', 'string'],
-            'content' => ['required'],
+            'long_description' => ['required'],
             'is_published' => ['required', 'boolean'],
         ];
     }
