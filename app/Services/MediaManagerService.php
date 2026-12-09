@@ -66,7 +66,7 @@ class MediaManagerService
         $media->update([
             'title' => $request->title ?? $media->title,
             'category' => $request->category ?? $media->category,
-            'caption' => $request->caption ?? $media->meta_description,
+            'caption' => $request->caption ?? $media->caption,
             'file_path' => $filePath           
         ]);
 
