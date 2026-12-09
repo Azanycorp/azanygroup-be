@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Http\Requests\NewBlogRequest;
+use App\Http\Requests\UpdateBlogRequest;
 use App\Http\Resources\BlogResource;
 use App\Models\Blog;
 use App\Models\User;
@@ -12,7 +13,6 @@ use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use App\Http\Requests\UpdateBlogRequest;
 
 class BlogManagerService
 {
@@ -37,7 +37,7 @@ class BlogManagerService
     public function getBlogDetails(int $id): JsonResponse
     {
         $blog = Blog::query()->where('id', $id)->first();
-        if (!$blog) {
+        if (! $blog) {
             return $this->errorResponse(null, 'Blog post not found.', 404);
         }
 
@@ -64,7 +64,7 @@ class BlogManagerService
             'category' => $request->category,
             'is_published' => $request->is_published,
         ]);
-        $this->createLog($user, 'Added new blog post with ID: ' . Blog::query()->latest()->first()->id);
+        $this->createLog($user, 'Added new blog post with ID: '.Blog::query()->latest()->first()->id);
 
         return $this->successResponse(null, 'Blog post added successfully.');
     }
@@ -72,7 +72,7 @@ class BlogManagerService
     public function updateBlog(UpdateBlogRequest $request, int $id): JsonResponse
     {
         $blog = Blog::query()->where('id', $id)->first();
-        if (!$blog) {
+        if (! $blog) {
             return $this->errorResponse(null, 'Blog post not found.', 404);
         }
         $social_image = $request->hasFile('social_image') ? upload_image($request->file('social_image'), 'social_images') : $blog->social_image;
@@ -101,7 +101,7 @@ class BlogManagerService
     public function deleteBlog(int $id): JsonResponse
     {
         $blog = Blog::query()->where('id', $id)->first();
-        if (!$blog) {
+        if (! $blog) {
             return $this->errorResponse(null, 'Blog post not found.', 404);
         }
 

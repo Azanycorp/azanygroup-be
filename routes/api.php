@@ -35,7 +35,7 @@ Route::prefix('admin')->middleware('auth:sanctum')->group(function (): void {
         Route::put('inbox-messages/{id}', 'updateInboxMessage');
         Route::post('inbox-messages/{id}/notes', 'addNote');
 
-          Route::prefix('faq')->group(function () {
+        Route::prefix('faq')->group(function () {
             Route::get('', 'allFaq');
             Route::post('add', 'addFaq');
             Route::get('/details/{id}', 'getFaq');
@@ -43,7 +43,7 @@ Route::prefix('admin')->middleware('auth:sanctum')->group(function (): void {
             Route::delete('/delete/{id}', 'deleteFaq');
         });
 
-          Route::prefix('media')->group(function () {
+        Route::prefix('media')->group(function () {
             Route::get('', 'allPhotos');
             Route::post('add', 'addNewPhoto');
             Route::get('/details/{id}', 'getPhotoDetails');

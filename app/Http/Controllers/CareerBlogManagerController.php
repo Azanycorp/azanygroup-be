@@ -4,13 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\NewBlogRequest;
 use App\Http\Requests\NewCareerRequest;
+use App\Http\Requests\UpdateBlogRequest;
 use App\Models\User;
 use App\Services\BlogManagerService;
 use App\Services\CareerManagerService;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use App\Http\Requests\UpdateBlogRequest;
 
 class CareerBlogManagerController extends Controller
 {

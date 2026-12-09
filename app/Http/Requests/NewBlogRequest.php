@@ -22,8 +22,8 @@ class NewBlogRequest extends FormRequest
             'meta_description' => ['required', 'max:255'],
             'tags' => ['required', 'array'],
             'tags.*' => ['required', 'string', 'max:50'],
-            'social_image' => ['required','image','mimes:jpeg,png,jpg','max:2048'],
-            'cover_image' => ['required','image','mimes:jpeg,png,jpg','max:2048'],
+            'social_image' => ['required', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
+            'cover_image' => ['required', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
             'is_published' => ['required', 'boolean'],
         ];
     }

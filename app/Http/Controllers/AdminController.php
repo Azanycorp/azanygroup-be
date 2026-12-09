@@ -3,15 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\AddNoteRequest;
-use App\Http\Requests\UpdateInboxRequest;
-use App\Services\AdminService;
-use App\Services\MediaManagerService;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use App\Http\Requests\FaqRequest;
 use App\Http\Requests\MediaRequest;
+use App\Http\Requests\UpdateInboxRequest;
 use App\Models\User;
+use App\Services\AdminService;
+use App\Services\MediaManagerService;
 use Illuminate\Container\Attributes\CurrentUser;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
@@ -50,7 +50,7 @@ class AdminController extends Controller
         return $this->adminService->addNote($request, $id);
     }
 
-    //Faq Section
+    // Faq Section
     public function allFaq(Request $request): JsonResponse
     {
         return $this->adminService->allFaq($request);
@@ -76,7 +76,7 @@ class AdminController extends Controller
         return $this->adminService->deleteFaq($id);
     }
 
-    //Media Section
+    // Media Section
     public function allPhotos(Request $request): JsonResponse
     {
         return $this->mediaManagerService->allPhotos($request);
@@ -96,6 +96,7 @@ class AdminController extends Controller
     {
         return $this->mediaManagerService->addNewPhoto($request, $user);
     }
+
     public function deletePhoto(int $id): JsonResponse
     {
         return $this->mediaManagerService->deletePhoto($id);

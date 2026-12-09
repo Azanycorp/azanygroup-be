@@ -17,7 +17,7 @@ class MediaRequest extends FormRequest
             'title' => ['nullable', 'string', 'max:255'],
             'category' => ['required', 'string', 'max:255'],
             'caption' => ['nullable', 'string', 'max:255'],
-            'photo' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:2048']
+            'photo' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
         ];
     }
 }

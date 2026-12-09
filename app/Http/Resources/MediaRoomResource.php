@@ -23,7 +23,7 @@ class MediaRoomResource extends JsonResource
             'category' => $this->category,
             'file_path' => $this->file_path,
             'title' => $this->title,
-            'caption' => $this->caption,          
+            'caption' => $this->caption,
         ];
     }
 }

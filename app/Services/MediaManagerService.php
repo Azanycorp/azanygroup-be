@@ -35,7 +35,7 @@ class MediaManagerService
     public function getPhotoDetails(int $id): JsonResponse
     {
         $media = MediaRoom::query()->where('id', $id)->first();
-        if (!$media) {
+        if (! $media) {
             return $this->errorResponse(null, 'Photo not found.', 404);
         }
 
@@ -44,13 +44,13 @@ class MediaManagerService
 
     public function addNewPhoto(MediaRequest $request, #[CurrentUser()] User $user): JsonResponse
     {
-       $filePath = $request->hasFile('photo') ? upload_image($request->file('photo'), ucfirst($request->category)) : null;
-       
-        MediaRoom::query()->create([            
+        $filePath = $request->hasFile('photo') ? upload_image($request->file('photo'), ucfirst($request->category)) : null;
+
+        MediaRoom::query()->create([
             'file_path' => $filePath,
             'category' => $request->category,
         ]);
-        $this->createLog($user, 'Added new photo with ID: ' . MediaRoom::query()->latest()->first()->id);
+        $this->createLog($user, 'Added new photo with ID: '.MediaRoom::query()->latest()->first()->id);
 
         return $this->successResponse(null, 'Photo added successfully.');
     }
@@ -58,16 +58,16 @@ class MediaManagerService
     public function updatePhoto(MediaRequest $request, int $id): JsonResponse
     {
         $media = MediaRoom::query()->where('id', $id)->first();
-        if (!$media) {
+        if (! $media) {
             return $this->errorResponse(null, 'Photo not found.', 404);
         }
         $filePath = $request->hasFile('photo') ? upload_image($request->file('photo'), ucfirst($request->category)) : $media->file_path;
-       
+
         $media->update([
             'title' => $request->title ?? $media->title,
             'category' => $request->category ?? $media->category,
             'caption' => $request->caption ?? $media->caption,
-            'file_path' => $filePath           
+            'file_path' => $filePath,
         ]);
 
         $this->createLog(auth()->user(), "Updated photo with ID: $id");
@@ -78,7 +78,7 @@ class MediaManagerService
     public function deletePhoto(int $id): JsonResponse
     {
         $media = MediaRoom::query()->where('id', $id)->first();
-        if (!$media) {
+        if (! $media) {
             return $this->errorResponse(null, 'Photo not found.', 404);
         }
 
