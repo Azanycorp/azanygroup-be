@@ -5,14 +5,19 @@ namespace App\Http\Controllers;
 use App\Http\Requests\AddNoteRequest;
 use App\Http\Requests\UpdateInboxRequest;
 use App\Services\AdminService;
+use App\Services\MediaManagerService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use App\Http\Requests\FaqRequest;
+use App\Http\Requests\MediaRequest;
+use App\Models\User;
+use Illuminate\Container\Attributes\CurrentUser;
 
 class AdminController extends Controller
 {
     public function __construct(
-        private readonly AdminService $adminService
+        private readonly AdminService $adminService,
+        private readonly MediaManagerService $mediaManagerService
     ) {}
 
     public function searchInbox(Request $request): JsonResponse
@@ -65,8 +70,34 @@ class AdminController extends Controller
     {
         return $this->adminService->addFaq($request);
     }
+
     public function deleteFaq(int $id): JsonResponse
     {
         return $this->adminService->deleteFaq($id);
+    }
+
+    //Media Section
+    public function allPhotos(Request $request): JsonResponse
+    {
+        return $this->mediaManagerService->allPhotos($request);
+    }
+
+    public function getPhotoDetails(int $id): JsonResponse
+    {
+        return $this->mediaManagerService->getPhotoDetails($id);
+    }
+
+    public function updatePhoto(MediaRequest $request, int $id): JsonResponse
+    {
+        return $this->mediaManagerService->updatePhoto($request, $id);
+    }
+
+    public function addNewPhoto(MediaRequest $request, #[CurrentUser()] User $user): JsonResponse
+    {
+        return $this->mediaManagerService->addNewPhoto($request, $user);
+    }
+    public function deletePhoto(int $id): JsonResponse
+    {
+        return $this->mediaManagerService->deletePhoto($id);
     }
 }
