@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('media_rooms', function (Blueprint $table) {
             $table->id();
             $table->string('category', 255);
-            $table->string('title', 255);
+            $table->string('title', 255)->nullable();
             $table->text('caption')->nullable();
             $table->text('file_path');
             $table->timestamps();
