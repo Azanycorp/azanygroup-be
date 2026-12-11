@@ -47,9 +47,8 @@ class BlogManagerService
 
     public function addNewBlog(NewBlogRequest $request, #[CurrentUser()] User $user): JsonResponse
     {
-        $social_image = (MediaRoom::find($request->social_image_id))?->file_path;
-        
-        $cover_image = (MediaRoom::find($request->cover_image_id))?->file_path;
+        $social_image = MediaRoom::query()->where('id', $request->social_image_id)->first()?->file_path;
+        $cover_image = MediaRoom::query()->where('id', $request->cover_image_id)->first()?->file_path;
 
         Blog::query()->create([
             'title' => $request->title,
@@ -78,12 +77,10 @@ class BlogManagerService
         }
 
         $social_image = $request->social_image_id
-            ? (MediaRoom::find($request->social_image_id)?->file_path ?? $blog->social_image)
-            : $blog->social_image;
+            ? MediaRoom::query()->where('id', $request->social_image_id)->first()?->file_path : $blog->social_image;
 
         $cover_image = $request->cover_image_id
-            ? (MediaRoom::find($request->cover_image_id)?->file_path ?? $blog->cover_image)
-            : $blog->cover_image;
+            ? MediaRoom::query()->where('id', $request->cover_image_id)->first()?->file_path : $blog->cover_image;
 
         $blog->update([
             'title' => $request->title ?? $blog->title,
