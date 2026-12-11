@@ -5,13 +5,16 @@ namespace App\Services;
 use App\Enum\InboxCategory;
 use App\Enum\InboxStatus;
 use App\Http\Requests\AddNoteRequest;
+use App\Http\Requests\FaqRequest;
 use App\Http\Requests\UpdateInboxRequest;
 use App\Http\Resources\ActivityLogResource;
 use App\Http\Resources\BlogResource;
+use App\Http\Resources\FaqResource;
 use App\Http\Resources\InboxResource;
 use App\Models\ActivityLog;
 use App\Models\Blog;
 use App\Models\Career;
+use App\Models\Faq;
 use App\Models\Inbox;
 use App\Models\NewsLetter;
 use App\Traits\CreateActivityLog;
@@ -137,5 +140,74 @@ class AdminService
         $this->createLog(auth()->user(), "Added note to inbox message with ID: $id");
 
         return $this->successResponse(null, 'Note added successfully.');
+    }
+
+    // Faq section
+    public function allFaq(Request $request): JsonResponse
+    {
+        $query = Faq::query()
+            ->when($request->filled('search'), function ($q) use ($request) {
+                $search = "%{$request->search}%";
+                $q->where(function ($subQuery) use ($search) {
+                    $subQuery->where('question', 'like', $search)
+                        ->orWhere('answer', 'like', $search)
+                        ->orWhere('section', 'like', $search);
+                });
+            });
+
+        $faq = $query->latest()->paginate($request->input('per_page', 10));
+
+        return $this->successResponse(FaqResource::collection($faq), 'Faq items retrieved successfully.');
+    }
+
+    public function getFaq(int $id): JsonResponse
+    {
+        $faq = Faq::query()->where('id', $id)->first();
+        if (! $faq) {
+            return $this->errorResponse(null, 'Faq item not found.', 404);
+        }
+
+        return $this->successResponse(new FaqResource($faq), 'Faq item retrieved successfully.');
+    }
+
+    public function updateFaq(FaqRequest $request, int $id): JsonResponse
+    {
+        $faq = Faq::query()->where('id', $id)->first();
+        if (! $faq) {
+            return $this->errorResponse(null, 'Faq item not found.', 404);
+        }
+        $faq->update([
+            'question' => $request->question,
+            'answer' => $request->answer,
+            'section' => $request->section,
+        ]);
+        $this->createLog(auth()->user(), "Updated faq item with ID: $id");
+
+        return $this->successResponse(null, 'Faq item updated successfully.');
+    }
+
+    public function addFaq(FaqRequest $request): JsonResponse
+    {
+        Faq::query()->create([
+            'question' => $request->question,
+            'answer' => $request->answer,
+            'section' => $request->section,
+        ])->first();
+
+        $this->createLog(auth()->user(), 'Added faq item');
+
+        return $this->successResponse(null, 'Faq item added successfully.');
+    }
+
+    public function deleteFaq(int $id): JsonResponse
+    {
+        $faq = Faq::query()->where('id', $id)->first();
+        if (! $faq) {
+            return $this->errorResponse(null, 'Faq item not found.', 404);
+        }
+        $faq->delete();
+        $this->createLog(auth()->user(), "Deleted faq item with ID: $id");
+
+        return $this->successResponse(null, 'Faq item deleted successfully.');
     }
 }
