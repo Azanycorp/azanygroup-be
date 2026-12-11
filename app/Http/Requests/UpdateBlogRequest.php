@@ -22,8 +22,8 @@ class UpdateBlogRequest extends FormRequest
             'meta_description' => ['required', 'max:255'],
             'tags' => ['required', 'array'],
             'tags.*' => ['required', 'string', 'max:50'],
-            'social_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
-            'cover_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
+            'social_image_id' => ['nullable', 'integer', 'exists:media_rooms,id'],
+            'cover_image_id' => ['nullable', 'integer', 'exists:media_rooms,id'],
             'is_published' => ['required', 'boolean'],
         ];
     }

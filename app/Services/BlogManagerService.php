@@ -6,6 +6,7 @@ use App\Http\Requests\NewBlogRequest;
 use App\Http\Requests\UpdateBlogRequest;
 use App\Http\Resources\BlogResource;
 use App\Models\Blog;
+use App\Models\MediaRoom;
 use App\Models\User;
 use App\Traits\CreateActivityLog;
 use App\Traits\HttpResponses;
@@ -37,7 +38,7 @@ class BlogManagerService
     public function getBlogDetails(int $id): JsonResponse
     {
         $blog = Blog::query()->where('id', $id)->first();
-        if (! $blog) {
+        if (!$blog) {
             return $this->errorResponse(null, 'Blog post not found.', 404);
         }
 
@@ -46,15 +47,15 @@ class BlogManagerService
 
     public function addNewBlog(NewBlogRequest $request, #[CurrentUser()] User $user): JsonResponse
     {
-        $social_image = $request->hasFile('social_image') ? upload_image($request->file('social_image'), 'social_images') : null;
-
-        $cover_image = $request->hasFile('cover_image') ? upload_image($request->file('cover_image'), 'cover_images') : null;
+        $social_image = (MediaRoom::find($request->social_image_id))?->file_path;
+        
+        $cover_image = (MediaRoom::find($request->cover_image_id))?->file_path;
 
         Blog::query()->create([
             'title' => $request->title,
             'short_description' => $request->short_description,
             'author' => $user->name,
-            'slug' => Str::slug($request->title).'-'.Str::random(6),
+            'slug' => Str::slug($request->title) . '-' . Str::random(6),
             'content' => $request->long_description,
             'tags' => $request->tags,
             'meta_title' => $request->meta_title,
@@ -64,7 +65,7 @@ class BlogManagerService
             'category' => $request->category,
             'is_published' => $request->is_published,
         ]);
-        $this->createLog($user, 'Added new blog post with ID: '.Blog::query()->latest()->first()->id);
+        $this->createLog($user, 'Added new blog post with ID: ' . Blog::query()->latest()->first()->id);
 
         return $this->successResponse(null, 'Blog post added successfully.');
     }
@@ -72,12 +73,17 @@ class BlogManagerService
     public function updateBlog(UpdateBlogRequest $request, int $id): JsonResponse
     {
         $blog = Blog::query()->where('id', $id)->first();
-        if (! $blog) {
+        if (!$blog) {
             return $this->errorResponse(null, 'Blog post not found.', 404);
         }
-        $social_image = $request->hasFile('social_image') ? upload_image($request->file('social_image'), 'social_images') : $blog->social_image;
 
-        $cover_image = $request->hasFile('cover_image') ? upload_image($request->file('cover_image'), 'cover_images') : $blog->cover_image;
+        $social_image = $request->social_image_id
+            ? (MediaRoom::find($request->social_image_id)?->file_path ?? $blog->social_image)
+            : $blog->social_image;
+
+        $cover_image = $request->cover_image_id
+            ? (MediaRoom::find($request->cover_image_id)?->file_path ?? $blog->cover_image)
+            : $blog->cover_image;
 
         $blog->update([
             'title' => $request->title ?? $blog->title,
@@ -87,7 +93,7 @@ class BlogManagerService
             'social_image' => $social_image,
             'cover_image' => $cover_image,
             'short_description' => $request->short_description ?? $blog->short_description,
-            'slug' => Str::slug($request->title ?? $blog->title).'-'.Str::random(6),
+            'slug' => Str::slug($request->title ?? $blog->title) . '-' . Str::random(6),
             'content' => $request->long_description ?? $blog->content,
             'category' => $request->category ?? $blog->category,
             'is_published' => $request->is_published ?? $blog->is_published,
@@ -101,7 +107,7 @@ class BlogManagerService
     public function deleteBlog(int $id): JsonResponse
     {
         $blog = Blog::query()->where('id', $id)->first();
-        if (! $blog) {
+        if (!$blog) {
             return $this->errorResponse(null, 'Blog post not found.', 404);
         }
 
