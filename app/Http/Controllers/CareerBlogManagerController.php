@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\NewBlogRequest;
 use App\Http\Requests\NewCareerRequest;
+use App\Http\Requests\UpdateBlogRequest;
 use App\Models\User;
 use App\Services\BlogManagerService;
 use App\Services\CareerManagerService;
@@ -55,7 +56,7 @@ class CareerBlogManagerController extends Controller
         return $this->blogManagerService->getBlogDetails($id);
     }
 
-    public function updateBlog(NewBlogRequest $request, int $id): JsonResponse
+    public function updateBlog(UpdateBlogRequest $request, int $id): JsonResponse
     {
         return $this->blogManagerService->updateBlog($request, $id);
     }

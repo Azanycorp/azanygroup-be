@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['title', 'short_description', 'slug', 'category', 'author', 'content', 'is_published'])]
+#[Fillable(['title', 'short_description', 'slug', 'category', 'author', 'content', 'is_published', 'meta_title', 'meta_description', 'cover_image', 'social_image', 'tags'])]
 
 class Blog extends Model
 {
@@ -18,6 +18,7 @@ class Blog extends Model
     {
         return [
             'is_published' => 'boolean',
+            'tags' => 'json',
         ];
     }
 }
