@@ -38,7 +38,7 @@ class BlogManagerService
     public function getBlogDetails(int $id): JsonResponse
     {
         $blog = Blog::query()->where('id', $id)->first();
-        if (!$blog) {
+        if (! $blog) {
             return $this->errorResponse(null, 'Blog post not found.', 404);
         }
 
@@ -54,7 +54,7 @@ class BlogManagerService
             'title' => $request->title,
             'short_description' => $request->short_description,
             'author' => $user->name,
-            'slug' => Str::slug($request->title) . '-' . Str::random(6),
+            'slug' => Str::slug($request->title).'-'.Str::random(6),
             'content' => $request->long_description,
             'tags' => $request->tags,
             'meta_title' => $request->meta_title,
@@ -64,7 +64,7 @@ class BlogManagerService
             'category' => $request->category,
             'is_published' => $request->is_published,
         ]);
-        $this->createLog($user, 'Added new blog post with ID: ' . Blog::query()->latest()->first()->id);
+        $this->createLog($user, 'Added new blog post with ID: '.Blog::query()->latest()->first()->id);
 
         return $this->successResponse(null, 'Blog post added successfully.');
     }
@@ -72,7 +72,7 @@ class BlogManagerService
     public function updateBlog(UpdateBlogRequest $request, int $id): JsonResponse
     {
         $blog = Blog::query()->where('id', $id)->first();
-        if (!$blog) {
+        if (! $blog) {
             return $this->errorResponse(null, 'Blog post not found.', 404);
         }
 
@@ -90,7 +90,7 @@ class BlogManagerService
             'social_image' => $social_image,
             'cover_image' => $cover_image,
             'short_description' => $request->short_description ?? $blog->short_description,
-            'slug' => Str::slug($request->title ?? $blog->title) . '-' . Str::random(6),
+            'slug' => Str::slug($request->title ?? $blog->title).'-'.Str::random(6),
             'content' => $request->long_description ?? $blog->content,
             'category' => $request->category ?? $blog->category,
             'is_published' => $request->is_published ?? $blog->is_published,
@@ -104,7 +104,7 @@ class BlogManagerService
     public function deleteBlog(int $id): JsonResponse
     {
         $blog = Blog::query()->where('id', $id)->first();
-        if (!$blog) {
+        if (! $blog) {
             return $this->errorResponse(null, 'Blog post not found.', 404);
         }
 
