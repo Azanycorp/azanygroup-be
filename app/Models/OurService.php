@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
     'title',
     'slug',
     'visibility',
+    'category',
     'description',
     'intro',
     'highlighted_word',

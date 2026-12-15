@@ -17,6 +17,7 @@ use App\Models\Career;
 use App\Models\Faq;
 use App\Models\Inbox;
 use App\Models\NewsLetter;
+use App\Models\Solution;
 use App\Traits\CreateActivityLog;
 use App\Traits\HttpResponses;
 use Illuminate\Http\JsonResponse;
@@ -28,6 +29,8 @@ use App\Http\Requests\OurServiceRequest;
 use App\Models\User;
 use App\Models\MediaRoom;
 use App\Http\Requests\UpdateOurServiceRequest;
+use App\Http\Requests\UpdateSolutionRequest;
+use App\Http\Requests\NewSolutionRequest;
 
 class AdminService
 {
@@ -219,7 +222,6 @@ class AdminService
     }
 
     //Our services section
-
     public function allServices(Request $request): JsonResponse
     {
         $total = OurService::query()->count();
@@ -322,6 +324,120 @@ class AdminService
         $this->createLog(auth()->user(), "Deleted service record with ID: $id");
 
         $data->delete();
+
+        return $this->successResponse(null, 'Record deleted successfully.');
+    }
+
+    //Our Solution section
+    public function allSolutions(Request $request): JsonResponse
+    {
+        $total = Solution::query()->count();
+        $published = Solution::query()->where('is_published', true)->count();
+        $draft = Solution::query()->where('is_published', false)->count();
+
+        $query = Solution::query()
+            ->when($request->filled('search'), function ($q) use ($request) {
+                $search = "%{$request->search}%";
+                $q->where(function ($subQuery) use ($search) {
+                    $subQuery->where('title', 'like', $search);
+                });
+            })
+            ->when(
+                $request->filled('status') && $request->input('status') !== 'all',
+                function ($q) use ($request) {
+                    $q->where('is_published', $request->input('status'));
+                }
+            );
+
+        $solutions = $query->latest()->paginate($request->input('per_page', 10));
+
+        $data = [
+            'total' => $total,
+            'published' => $published,
+            'draft' => $draft,
+            'services' => OurServiceResource::collection($solutions)
+        ];
+        return $this->successResponse($data, 'Solutions retrieved successfully.');
+    }
+
+    public function getSolutionDetails(int $id): JsonResponse
+    {
+        $data = OurService::query()->where('id', $id)->first();
+        if (!$data) {
+            return $this->errorResponse(null, 'Solution record not found.', 404);
+        }
+
+        return $this->successResponse(new OurServiceResource($data), 'Solution record details retrieved successfully.');
+    }
+
+    public function addNewService(NewSolutionRequest $request, #[CurrentUser()] User $user): JsonResponse
+    {
+
+        OurService::query()->create([
+            'title' => $request->title,
+            'slug' => $request->slug,
+        ]);
+
+        $this->createLog($user, 'Added new Solution record with ID: ' . OurService::query()->latest()->first()->id);
+
+        return $this->successResponse(null, 'Solution record added successfully.');
+    }
+
+    public function updateSolution(UpdateSolutionRequest $request, int $id): JsonResponse
+    {
+        $solution = OurService::query()->where('id', $id)->first();
+        if (!$solution) {
+            return $this->errorResponse(null, 'Solution record not found.', 404);
+        }
+
+        $social_image = $request->social_image_id
+            ? MediaRoom::query()->where('id', $request->social_image_id)->first()?->file_path : $solution->social_image;
+
+        $hero_image = $request->hero_image_id
+            ? MediaRoom::query()->where('id', $request->hero_image_id)->first()?->file_path : $solution->hero_image;
+
+        $logo = $request->logo_id
+            ? MediaRoom::query()->where('id', $request->logo_id)->first()?->file_path : $solution->logo;
+
+        $solution->update([
+            'title' => $request->title ?? $solution->title,
+            'meta_title' => $request->meta_title ?? $solution->meta_title,
+            'meta_description' => $request->meta_description ?? $solution->meta_description,
+            'tags' => $request->tags ?? $solution->tags,
+            'social_image' => $social_image,
+            'logo' => $logo,
+            'hero_image' => $hero_image,
+            'description' => $request->description ?? $solution->description,
+            'intro' => $request->intro ?? $solution->intro,
+            'visibility' => $request->visibility ?? $solution->visibility,
+            'highlighted_word' => $request->highlighted_word ?? $solution->highlighted_word,
+            'eye_brow' => $request->eye_brow ?? $solution->eye_brow,
+            'category' => $request->category ?? $solution->category,
+            'tag_line' => $request->tag_line ?? $solution->tag_line,
+            'headline' => $request->headline ?? $solution->headline,
+            'heading' => $request->heading ?? $solution->heading,
+            'button_label' => $request->button_label ?? $solution->button_label,
+            'button_link' => $request->button_link ?? $solution->button_link,
+            'web_link' => $request->web_link ?? $solution->web_link,
+            'brand_colour' => $request->brand_colour ?? $solution->brand_colour,
+            'is_published' => $request->is_published ?? $solution->is_published,
+        ]);
+
+        $this->createLog(auth()->user(), "Updated Service record with ID: $id");
+
+        return $this->successResponse(null, 'Our Service details updated successfully.');
+    }
+
+    public function deleteSolution(int $id): JsonResponse
+    {
+        $solution = OurService::query()->where('id', $id)->first();
+        if (!$solution) {
+            return $this->errorResponse(null, 'Solution record not found.', 404);
+        }
+
+        $this->createLog(auth()->user(), "Deleted service record with ID: $id");
+
+        $solution->delete();
 
         return $this->successResponse(null, 'Record deleted successfully.');
     }
