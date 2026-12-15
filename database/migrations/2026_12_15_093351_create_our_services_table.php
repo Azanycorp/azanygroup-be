@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('title', 255);
             $table->string('slug')->unique();
-            $table->string('visibility', 255);
+            $table->string('visibility', 255)->nullable();
             $table->text('description')->nullable();
             $table->text('intro')->nullable();
             $table->text('highlighted_word')->nullable();

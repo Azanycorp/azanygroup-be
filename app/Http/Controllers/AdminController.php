@@ -12,6 +12,8 @@ use App\Services\MediaManagerService;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use App\Http\Requests\OurServiceRequest;
+use App\Http\Requests\UpdateOurServiceRequest;
 
 class AdminController extends Controller
 {
@@ -75,6 +77,33 @@ class AdminController extends Controller
     {
         return $this->adminService->deleteFaq($id);
     }
+
+    // Our service section
+    public function allServices(Request $request): JsonResponse
+    {
+        return $this->adminService->allServices($request);
+    }
+
+    public function getServiceDetails(int $id): JsonResponse
+    {
+        return $this->adminService->getServiceDetails($id);
+    }
+
+    public function updateService(UpdateOurServiceRequest $request, int $id): JsonResponse
+    {
+        return $this->adminService->updateService($request, $id);
+    }
+
+    public function addNewService(OurServiceRequest $request, #[CurrentUser()] User $user): JsonResponse
+    {
+        return $this->adminService->addNewService($request,$user);
+    }
+
+    public function deleteService(int $id): JsonResponse
+    {
+        return $this->adminService->deleteService($id);
+    }
+
 
     // Media Section
     public function allPhotos(Request $request): JsonResponse

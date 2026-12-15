@@ -15,7 +15,6 @@ class UpdateOurServiceRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:255'],
-            'category' => ['required', 'string', 'max:255'],
             'intro' => ['required', 'string', 'max:255'],
             'description' => ['required'],
             'meta_title' => ['required', 'max:255'],

@@ -220,8 +220,12 @@ class AdminService
 
     //Our services section
 
-    public function allBlogs(Request $request): JsonResponse
+    public function allServices(Request $request): JsonResponse
     {
+        $total = OurService::query()->count();
+        $published = OurService::query()->where('is_published', true)->count();
+        $draft = OurService::query()->where('is_published', false)->count();
+
         $query = OurService::query()
             ->when($request->filled('search'), function ($q) use ($request) {
                 $search = "%{$request->search}%";
@@ -236,22 +240,28 @@ class AdminService
                 }
             );
 
-        $inbox = $query->latest()->paginate($request->input('per_page', 10));
+        $services = $query->latest()->paginate($request->input('per_page', 10));
 
-        return $this->paginatedResponse(OurServiceResource::collection($inbox), 'Services retrieved successfully.');
+        $data = [
+            'total' => $total,
+            'published' => $published,
+            'draft' => $draft,
+            'services' => OurServiceResource::collection($services)
+        ];
+        return $this->successResponse($data, 'Services retrieved successfully.');
     }
 
-    public function getBlogDetails(int $id): JsonResponse
+    public function getServiceDetails(int $id): JsonResponse
     {
         $data = OurService::query()->where('id', $id)->first();
         if (!$data) {
             return $this->errorResponse(null, 'Service record not found.', 404);
         }
 
-        return $this->successResponse(new BlogResource($data), 'Service record details retrieved successfully.');
+        return $this->successResponse(new OurServiceResource($data), 'Service record details retrieved successfully.');
     }
 
-    public function addNewBlog(OurServiceRequest $request, #[CurrentUser()] User $user): JsonResponse
+    public function addNewService(OurServiceRequest $request, #[CurrentUser()] User $user): JsonResponse
     {
 
         OurService::query()->create([
@@ -264,7 +274,7 @@ class AdminService
         return $this->successResponse(null, 'Service record added successfully.');
     }
 
-    public function updateBlog(UpdateOurServiceRequest $request, int $id): JsonResponse
+    public function updateService(UpdateOurServiceRequest $request, int $id): JsonResponse
     {
         $data = OurService::query()->where('id', $id)->first();
         if (!$data) {
@@ -302,7 +312,7 @@ class AdminService
         return $this->successResponse(null, 'Our Service details updated successfully.');
     }
 
-    public function deleteBlog(int $id): JsonResponse
+    public function deleteService(int $id): JsonResponse
     {
         $data = OurService::query()->where('id', $id)->first();
         if (!$data) {
