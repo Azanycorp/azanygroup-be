@@ -15,7 +15,7 @@ class NewBlogRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:255'],
-            'slug' => ['required', 'string', 'max:255'],
+            'slug' => ['required', 'string', 'max:255','unique:blogs,slug'],
         ];
     }
 }
