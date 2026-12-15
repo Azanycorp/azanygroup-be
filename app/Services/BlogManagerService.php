@@ -21,6 +21,10 @@ class BlogManagerService
 
     public function allBlogs(Request $request): JsonResponse
     {
+        $total = Blog::query()->count();
+        $published = Blog::query()->where('is_published', true)->count();
+        $draft = Blog::query()->where('is_published', false)->count();
+
         $query = Blog::query()
             ->when($request->filled('search'), function ($q) use ($request) {
                 $search = "%{$request->search}%";
@@ -28,17 +32,27 @@ class BlogManagerService
                     $subQuery->where('title', 'like', $search)
                         ->orWhere('category', 'like', $search);
                 });
-            });
+            })->when(
+                $request->filled('status') && $request->input('status') !== 'all',
+                function ($q) use ($request) {
+                    $q->where('is_published', $request->input('status'));
+                }
+            );
 
-        $inbox = $query->latest()->paginate($request->input('per_page', 10));
-
-        return $this->paginatedResponse(BlogResource::collection($inbox), 'Blog posts retrieved successfully.');
+        $blogs = $query->latest()->paginate($request->input('per_page', 10));
+        $data = [
+            'total' => $total,
+            'published' => $published,
+            'draft' => $draft,
+            'services' => BlogResource::collection($blogs)
+        ];
+        return $this->successResponse($data, 'Blog posts retrieved successfully.');
     }
 
     public function getBlogDetails(int $id): JsonResponse
     {
         $blog = Blog::query()->where('id', $id)->first();
-        if (! $blog) {
+        if (!$blog) {
             return $this->errorResponse(null, 'Blog post not found.', 404);
         }
 
@@ -47,7 +61,7 @@ class BlogManagerService
 
     public function addNewBlog(NewBlogRequest $request, #[CurrentUser()] User $user): JsonResponse
     {
-     
+
         Blog::query()->create([
             'title' => $request->title,
             'short_description' => $request->short_description,
@@ -61,7 +75,7 @@ class BlogManagerService
             'social_image' => $request->short_description,
             'category' => $request->short_description,
         ]);
-        $this->createLog($user, 'Added new blog post with ID: '.Blog::query()->latest()->first()->id);
+        $this->createLog($user, 'Added new blog post with ID: ' . Blog::query()->latest()->first()->id);
 
         return $this->successResponse(null, 'Blog post added successfully.');
     }
@@ -69,7 +83,7 @@ class BlogManagerService
     public function updateBlog(UpdateBlogRequest $request, int $id): JsonResponse
     {
         $blog = Blog::query()->where('id', $id)->first();
-        if (! $blog) {
+        if (!$blog) {
             return $this->errorResponse(null, 'Blog post not found.', 404);
         }
 
@@ -100,7 +114,7 @@ class BlogManagerService
     public function deleteBlog(int $id): JsonResponse
     {
         $blog = Blog::query()->where('id', $id)->first();
-        if (! $blog) {
+        if (!$blog) {
             return $this->errorResponse(null, 'Blog post not found.', 404);
         }
 
