@@ -47,22 +47,19 @@ class BlogManagerService
 
     public function addNewBlog(NewBlogRequest $request, #[CurrentUser()] User $user): JsonResponse
     {
-        $social_image = MediaRoom::query()->where('id', $request->social_image_id)->first()?->file_path;
-        $cover_image = MediaRoom::query()->where('id', $request->cover_image_id)->first()?->file_path;
-
+     
         Blog::query()->create([
             'title' => $request->title,
             'short_description' => $request->short_description,
             'author' => $user->name,
-            'slug' => Str::slug($request->title).'-'.Str::random(6),
-            'content' => $request->long_description,
+            'slug' => $request->slug,
+            'content' => $request->short_description,
             'tags' => $request->tags,
-            'meta_title' => $request->meta_title,
-            'meta_description' => $request->meta_description,
-            'cover_image' => $cover_image,
-            'social_image' => $social_image,
-            'category' => $request->category,
-            'is_published' => $request->is_published,
+            'meta_title' => $request->title,
+            'meta_description' => $request->title,
+            'cover_image' => $request->short_description,
+            'social_image' => $request->short_description,
+            'category' => $request->short_description,
         ]);
         $this->createLog($user, 'Added new blog post with ID: '.Blog::query()->latest()->first()->id);
 
