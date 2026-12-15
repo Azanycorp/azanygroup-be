@@ -70,7 +70,7 @@ Route::prefix('admin')->middleware('auth:sanctum')->group(function (): void {
     });
 
     Route::controller(TeamManagerController::class)->group(function () {
-      
+
         Route::prefix('team')->group(function () {
             Route::get('', 'allTeams');
             Route::post('add', 'addTeam');

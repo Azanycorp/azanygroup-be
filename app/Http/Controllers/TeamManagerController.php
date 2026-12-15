@@ -2,20 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\NewMemberRequest;
+use App\Http\Requests\UpdateMemberRequest;
 use App\Models\User;
+use App\Services\TeamManagerService;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use App\Services\TeamManagerService;
-use App\Http\Requests\NewMemberRequest;
-use App\Http\Requests\UpdateMemberRequest;
 
 class TeamManagerController extends Controller
 {
     public function __construct(
         private readonly TeamManagerService $teamManagerService
-    ) {
-    }
+    ) {}
 
     public function allTeams(Request $request): JsonResponse
     {
@@ -41,5 +40,4 @@ class TeamManagerController extends Controller
     {
         return $this->teamManagerService->deleteTeam($id);
     }
-
 }

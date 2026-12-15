@@ -5,25 +5,24 @@ namespace App\Http\Controllers;
 use App\Http\Requests\AddNoteRequest;
 use App\Http\Requests\FaqRequest;
 use App\Http\Requests\MediaRequest;
+use App\Http\Requests\NewSolutionRequest;
+use App\Http\Requests\OurServiceRequest;
 use App\Http\Requests\UpdateInboxRequest;
+use App\Http\Requests\UpdateOurServiceRequest;
+use App\Http\Requests\UpdateSolutionRequest;
 use App\Models\User;
 use App\Services\AdminService;
 use App\Services\MediaManagerService;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use App\Http\Requests\OurServiceRequest;
-use App\Http\Requests\UpdateOurServiceRequest;
-use App\Http\Requests\UpdateSolutionRequest;
-use App\Http\Requests\NewSolutionRequest;
 
 class AdminController extends Controller
 {
     public function __construct(
         private readonly AdminService $adminService,
         private readonly MediaManagerService $mediaManagerService
-    ) {
-    }
+    ) {}
 
     public function searchInbox(Request $request): JsonResponse
     {

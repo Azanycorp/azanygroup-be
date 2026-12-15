@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('position')->nullable();
             $table->text('profile_image')->nullable();
             $table->text('social_image')->nullable();
+            $table->text('social_link')->nullable();
             $table->text('bio')->nullable();
             $table->string('meta_title')->nullable();
             $table->string('meta_description')->nullable();

@@ -13,7 +13,6 @@ use App\Traits\HttpResponses;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 
 class BlogManagerService
 {
@@ -44,15 +43,16 @@ class BlogManagerService
             'total' => $total,
             'published' => $published,
             'draft' => $draft,
-            'services' => BlogResource::collection($blogs)
+            'services' => BlogResource::collection($blogs),
         ];
+
         return $this->successResponse($data, 'Blog posts retrieved successfully.');
     }
 
     public function getBlogDetails(int $id): JsonResponse
     {
         $blog = Blog::query()->where('id', $id)->first();
-        if (!$blog) {
+        if (! $blog) {
             return $this->errorResponse(null, 'Blog post not found.', 404);
         }
 
@@ -75,7 +75,7 @@ class BlogManagerService
             'social_image' => $request->short_description,
             'category' => $request->short_description,
         ]);
-        $this->createLog($user, 'Added new blog post with ID: ' . Blog::query()->latest()->first()->id);
+        $this->createLog($user, 'Added new blog post with ID: '.Blog::query()->latest()->first()->id);
 
         return $this->successResponse(null, 'Blog post added successfully.');
     }
@@ -83,7 +83,7 @@ class BlogManagerService
     public function updateBlog(UpdateBlogRequest $request, int $id): JsonResponse
     {
         $blog = Blog::query()->where('id', $id)->first();
-        if (!$blog) {
+        if (! $blog) {
             return $this->errorResponse(null, 'Blog post not found.', 404);
         }
 
@@ -114,7 +114,7 @@ class BlogManagerService
     public function deleteBlog(int $id): JsonResponse
     {
         $blog = Blog::query()->where('id', $id)->first();
-        if (!$blog) {
+        if (! $blog) {
             return $this->errorResponse(null, 'Blog post not found.', 404);
         }
 

@@ -2,10 +2,9 @@
 
 namespace App\Services;
 
-use App\Http\Requests\NewBlogRequest;
-use App\Http\Requests\UpdateBlogRequest;
-use App\Http\Resources\BlogResource;
-use App\Models\Blog;
+use App\Http\Requests\NewMemberRequest;
+use App\Http\Requests\UpdateMemberRequest;
+use App\Http\Resources\TeamResource;
 use App\Models\MediaRoom;
 use App\Models\Team;
 use App\Models\User;
@@ -14,9 +13,6 @@ use App\Traits\HttpResponses;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use App\Http\Resources\TeamResource;
-use App\Http\Requests\UpdateMemberRequest;
-use App\Http\Requests\NewMemberRequest;
 
 class TeamManagerService
 {
@@ -47,15 +43,16 @@ class TeamManagerService
             'total' => $total,
             'published' => $published,
             'draft' => $draft,
-            'services' => TeamResource::collection($teams)
+            'services' => TeamResource::collection($teams),
         ];
+
         return $this->successResponse($data, 'Team Members retrieved successfully.');
     }
 
     public function getTeamDetails(int $id): JsonResponse
     {
         $team = Team::query()->where('id', $id)->first();
-        if (!$team) {
+        if (! $team) {
             return $this->errorResponse(null, 'Team member not found.', 404);
         }
 
@@ -69,7 +66,7 @@ class TeamManagerService
             'name' => $request->name,
         ]);
 
-        $this->createLog($user, 'Added new Team member with ID: ' . Team::query()->latest()->first()->id);
+        $this->createLog($user, 'Added new Team member with ID: '.Team::query()->latest()->first()->id);
 
         return $this->successResponse(null, 'New Member added successfully.');
     }
@@ -77,7 +74,7 @@ class TeamManagerService
     public function updateTeam(UpdateMemberRequest $request, int $id): JsonResponse
     {
         $team = Team::query()->where('id', $id)->first();
-        if (!$team) {
+        if (! $team) {
             return $this->errorResponse(null, 'Team Member not found.', 404);
         }
 
@@ -109,7 +106,7 @@ class TeamManagerService
     public function deleteTeam(int $id): JsonResponse
     {
         $team = Team::query()->where('id', $id)->first();
-        if (!$team) {
+        if (! $team) {
             return $this->errorResponse(null, 'Team post not found.', 404);
         }
 

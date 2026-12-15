@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Model;
 
 #[Fillable([
     'name',
@@ -12,12 +12,10 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
     'position',
     'profile_image',
     'social_image',
+    'social_link',
     'bio',
     'meta_title',
     'meta_description',
     'is_published',
 ])]
-class Team extends Model
-{
-
-}
+class Team extends Model {}

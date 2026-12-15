@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Model;
 
 #[Fillable([
     'title',
@@ -24,7 +24,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
     'button_label',
     'button_link',
     'features',
-    'is_published'
+    'is_published',
 ])]
 class OurService extends Model
 {

@@ -29,6 +29,7 @@ class TeamResource extends JsonResource
             'meta_title' => $this->meta_title,
             'meta_description' => $this->meta_description,
             'social_image' => $this->social_image,
+            'social_link' => $this->social_link,
             'is_published' => $this->is_published,
         ];
     }
