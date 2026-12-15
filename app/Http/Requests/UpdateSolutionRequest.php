@@ -35,7 +35,7 @@ class UpdateSolutionRequest extends FormRequest
             'button_label' => ['required', 'string'],
             'button_link' => ['required', 'string'],
             'brand_colour' => ['required', 'string'],
-            'web_link' => ['required', 'string'],
+            'web_link' => ['required', 'string','url'],
         ];
     }
 }

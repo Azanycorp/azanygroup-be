@@ -14,13 +14,16 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use App\Http\Requests\OurServiceRequest;
 use App\Http\Requests\UpdateOurServiceRequest;
+use App\Http\Requests\UpdateSolutionRequest;
+use App\Http\Requests\NewSolutionRequest;
 
 class AdminController extends Controller
 {
     public function __construct(
         private readonly AdminService $adminService,
         private readonly MediaManagerService $mediaManagerService
-    ) {}
+    ) {
+    }
 
     public function searchInbox(Request $request): JsonResponse
     {
@@ -96,7 +99,7 @@ class AdminController extends Controller
 
     public function addNewService(OurServiceRequest $request, #[CurrentUser()] User $user): JsonResponse
     {
-        return $this->adminService->addNewService($request,$user);
+        return $this->adminService->addNewService($request, $user);
     }
 
     public function deleteService(int $id): JsonResponse
@@ -104,6 +107,31 @@ class AdminController extends Controller
         return $this->adminService->deleteService($id);
     }
 
+    // Our Solution section
+    public function allSolutions(Request $request): JsonResponse
+    {
+        return $this->adminService->allSolutions($request);
+    }
+
+    public function getSolutionDetails(int $id): JsonResponse
+    {
+        return $this->adminService->getSolutionDetails($id);
+    }
+
+    public function updateSolution(UpdateSolutionRequest $request, int $id): JsonResponse
+    {
+        return $this->adminService->updateSolution($request, $id);
+    }
+
+    public function addNewSolution(NewSolutionRequest $request, #[CurrentUser()] User $user): JsonResponse
+    {
+        return $this->adminService->addNewSolution($request, $user);
+    }
+
+    public function deleteSolution(int $id): JsonResponse
+    {
+        return $this->adminService->deleteSolution($id);
+    }
 
     // Media Section
     public function allPhotos(Request $request): JsonResponse

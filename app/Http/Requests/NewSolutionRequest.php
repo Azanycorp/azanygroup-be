@@ -15,7 +15,7 @@ class NewSolutionRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:255'],
-            'slug' => ['required', 'string', 'max:255','unique:our_services,slug'],
+            'slug' => ['required', 'string', 'max:255','unique:solutions,slug'],
         ];
     }
 }

@@ -31,6 +31,7 @@ use App\Models\MediaRoom;
 use App\Http\Requests\UpdateOurServiceRequest;
 use App\Http\Requests\UpdateSolutionRequest;
 use App\Http\Requests\NewSolutionRequest;
+use App\Http\Resources\SolutionResource;
 
 class AdminService
 {
@@ -355,37 +356,36 @@ class AdminService
             'total' => $total,
             'published' => $published,
             'draft' => $draft,
-            'services' => OurServiceResource::collection($solutions)
+            'services' => SolutionResource::collection($solutions)
         ];
         return $this->successResponse($data, 'Solutions retrieved successfully.');
     }
 
     public function getSolutionDetails(int $id): JsonResponse
     {
-        $data = OurService::query()->where('id', $id)->first();
+        $data = Solution::query()->where('id', $id)->first();
         if (!$data) {
             return $this->errorResponse(null, 'Solution record not found.', 404);
         }
 
-        return $this->successResponse(new OurServiceResource($data), 'Solution record details retrieved successfully.');
+        return $this->successResponse(new SolutionResource($data), 'Solution record details retrieved successfully.');
     }
 
-    public function addNewService(NewSolutionRequest $request, #[CurrentUser()] User $user): JsonResponse
+    public function addNewSolution(NewSolutionRequest $request, #[CurrentUser()] User $user): JsonResponse
     {
-
-        OurService::query()->create([
+        Solution::query()->create([
             'title' => $request->title,
             'slug' => $request->slug,
         ]);
 
-        $this->createLog($user, 'Added new Solution record with ID: ' . OurService::query()->latest()->first()->id);
+        $this->createLog($user, 'Added new Solution record with ID: ' . Solution::query()->latest()->first()->id);
 
         return $this->successResponse(null, 'Solution record added successfully.');
     }
 
     public function updateSolution(UpdateSolutionRequest $request, int $id): JsonResponse
     {
-        $solution = OurService::query()->where('id', $id)->first();
+        $solution = Solution::query()->where('id', $id)->first();
         if (!$solution) {
             return $this->errorResponse(null, 'Solution record not found.', 404);
         }
@@ -423,14 +423,14 @@ class AdminService
             'is_published' => $request->is_published ?? $solution->is_published,
         ]);
 
-        $this->createLog(auth()->user(), "Updated Service record with ID: $id");
+        $this->createLog(auth()->user(), "Updated Solution record with ID: $id");
 
-        return $this->successResponse(null, 'Our Service details updated successfully.');
+        return $this->successResponse(null, 'Our Solution details updated successfully.');
     }
 
     public function deleteSolution(int $id): JsonResponse
     {
-        $solution = OurService::query()->where('id', $id)->first();
+        $solution = Solution::query()->where('id', $id)->first();
         if (!$solution) {
             return $this->errorResponse(null, 'Solution record not found.', 404);
         }
