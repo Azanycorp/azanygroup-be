@@ -15,6 +15,26 @@ Route::controller(HomeController::class)->group(function () {
     Route::post('open-application', 'storeOpenApplication');
     Route::post('newsletter', 'storeNewsletterSubscription');
     Route::post('job-application', 'storeJobApplication');
+
+    Route::prefix('blogs')->group(function () {
+        Route::get('', 'allBlogs');
+        Route::get('/details/{slug}', 'blogDetails');
+    });
+    Route::prefix('services')->group(function () {
+        Route::get('', 'allServices');
+        Route::get('/details/{slug}', 'ServiceDetails');
+    });
+    Route::prefix('pages')->group(function () {
+        Route::get('', 'allPages');
+        Route::get('/details/{category}', 'PageDetails');
+    });
+    Route::prefix('solutions')->group(function () {
+        Route::get('', 'allSolutions');
+        Route::get('/details/{slug}', 'SolutionDetails');
+    });
+    Route::prefix('faq')->group(function () {
+        Route::get('', 'allFaq');
+    });
 });
 
 Route::prefix('auth')->group(function (): void {
@@ -108,7 +128,7 @@ Route::prefix('admin')->middleware('auth:sanctum')->group(function (): void {
     Route::prefix('profile')->controller(ProfileController::class)->group(function () {
         Route::get('', 'profile');
         Route::post('update', 'updateProfile');
-        Route::get('update-password', 'changePassword');
+        Route::post('update-password', 'changePassword');
 
         Route::post('logout', 'logout');
     });

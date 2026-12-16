@@ -9,12 +9,14 @@ use App\Http\Requests\NewsletterRequest;
 use App\Http\Requests\OpenApplicationRequest;
 use App\Services\HomeService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
     public function __construct(
         private readonly HomeService $homeService
-    ) {}
+    ) {
+    }
 
     public function migrate(): JsonResponse
     {
@@ -44,5 +46,50 @@ class HomeController extends Controller
     public function storeNewsletterSubscription(NewsletterRequest $request): JsonResponse
     {
         return $this->homeService->storeNewsletterSubscription($request);
+    }
+
+    public function allFaq(Request $request): JsonResponse
+    {
+        return $this->homeService->allFaq($request);
+    }
+
+    public function allBlogs(): JsonResponse
+    {
+        return $this->homeService->allBlogs();
+    }
+
+    public function blogDetails($slug): JsonResponse
+    {
+        return $this->homeService->blogDetails($slug);
+    }
+
+    public function allServices(): JsonResponse
+    {
+        return $this->homeService->allServices();
+    }
+
+    public function serviceDetails($slug): JsonResponse
+    {
+        return $this->homeService->serviceDetails($slug);
+    }
+
+    public function allSolutions(): JsonResponse
+    {
+        return $this->homeService->allSolutions();
+    }
+
+    public function solutionDetails($slug): JsonResponse
+    {
+        return $this->homeService->solutionDetails($slug);
+    }
+
+    public function allPages(): JsonResponse
+    {
+        return $this->homeService->allPages();
+    }
+
+    public function pageDetails($category): JsonResponse
+    {
+        return $this->homeService->pageDetails($category);
     }
 }
