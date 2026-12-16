@@ -32,6 +32,10 @@ use App\Traits\HttpResponses;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use App\Models\SitePage;
+use App\Http\Requests\NewPageRequest;
+use App\Http\Requests\UpdatePageRequest;
+use App\Http\Resources\SitePageResource;
 
 class AdminService
 {
@@ -440,6 +444,111 @@ class AdminService
         $this->createLog(auth()->user(), "Deleted service record with ID: $id");
 
         $solution->delete();
+
+        return $this->successResponse(null, 'Record deleted successfully.');
+    }
+
+    // Site Pages section
+    public function allPages(Request $request): JsonResponse
+    {
+        $total = SitePage::query()->count();
+        $published = SitePage::query()->where('is_published', true)->count();
+        $draft = SitePage::query()->where('is_published', false)->count();
+
+        $query = SitePage::query()
+            ->when($request->filled('search'), function ($q) use ($request) {
+                $search = "%{$request->search}%";
+                $q->where(function ($subQuery) use ($search) {
+                    $subQuery->where('title', 'like', $search);
+                });
+            })
+            ->when(
+                $request->filled('status') && $request->input('status') !== 'all',
+                function ($q) use ($request) {
+                    $q->where('is_published', $request->input('status'));
+                }
+            );
+
+        $pages = $query->latest()->get();
+
+        $data = [
+            'total' => $total,
+            'published' => $published,
+            'draft' => $draft,
+            'services' => SitePageResource::collection($pages),
+        ];
+
+        return $this->successResponse($data, 'Solutions retrieved successfully.');
+    }
+
+    public function getPageDetails(int $id): JsonResponse
+    {
+        $page = SitePage::query()->where('id', $id)->first();
+        if (! $page) {
+            return $this->errorResponse(null, 'Page record not found.', 404);
+        }
+
+        return $this->successResponse(new SitePageResource($page), 'Page record details retrieved successfully.');
+    }
+
+    public function addNewPage(NewPageRequest $request, #[CurrentUser()] User $user): JsonResponse
+    {
+        SitePage::query()->create([
+            'title' => $request->title,
+            'category' => $request->category,
+            'slug' => $request->slug,
+        ]);
+
+        $this->createLog($user, 'Added new Page record with ID: '.SitePage::query()->latest()->first()->id);
+
+        return $this->successResponse(null, 'Page record added successfully.');
+    }
+
+    public function updatePgae(UpdatePageRequest $request, int $id): JsonResponse
+    {
+        $page = SitePage::query()->where('id', $id)->first();
+        if (! $page) {
+            return $this->errorResponse(null, 'Page record not found.', 404);
+        }
+
+        $social_image = $request->social_image_id
+            ? MediaRoom::query()->where('id', $request->social_image_id)->first()?->file_path : $page->social_image;
+
+        $hero_image = $request->hero_image_id
+            ? MediaRoom::query()->where('id', $request->hero_image_id)->first()?->file_path : $page->hero_image;
+
+        $page->update([
+            'title' => $request->title ?? $page->title,
+            'meta_title' => $request->meta_title ?? $page->meta_title,
+            'meta_description' => $request->meta_description ?? $page->meta_description,
+            'tags' => $request->tags ?? $page->tags,
+            'social_image' => $social_image,
+            'hero_image' => $hero_image,
+            'body' => $request->body ?? $page->body,
+            'intro' => $request->intro ?? $page->intro,
+            'highlighted_word' => $request->highlighted_word ?? $page->highlighted_word,
+            'eye_brow' => $request->eye_brow ?? $page->eye_brow,
+            'category' => $request->category ?? $page->category,
+            'tag_line' => $request->tag_line ?? $page->tag_line,
+            'headline' => $request->headline ?? $page->headline,
+            'is_published' => $request->is_published ?? $page->is_published,
+        ]);
+
+        $this->createLog(auth()->user(), "Updated Page record with ID: $id");
+
+        return $this->successResponse(null, 'Our Solution details updated successfully.');
+    }
+
+    public function deletePage(int $id): JsonResponse
+    {
+        $page = SitePage::query()->where('id', $id)->first();
+        if (! $page) {
+            return $this->errorResponse(null, 'Page record not found.', 404);
+        }
+
+        $this->createLog(auth()->user(), "Deleted Page record with ID: $id");
+
+        $page->delete();
 
         return $this->successResponse(null, 'Record deleted successfully.');
     }
