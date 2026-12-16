@@ -43,7 +43,7 @@ class TeamManagerService
             'total' => $total,
             'published' => $published,
             'draft' => $draft,
-            'services' => TeamResource::collection($teams),
+            'teams' => TeamResource::collection($teams),
         ];
 
         return $this->successResponse($data, 'Team Members retrieved successfully.');

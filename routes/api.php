@@ -107,6 +107,8 @@ Route::prefix('admin')->middleware('auth:sanctum')->group(function (): void {
 
     Route::prefix('profile')->controller(ProfileController::class)->group(function () {
         Route::get('', 'profile');
+        Route::post('update', 'updateProfile');
+        Route::get('update-password', 'changePassword');
 
         Route::post('logout', 'logout');
     });

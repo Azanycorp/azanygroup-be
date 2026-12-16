@@ -43,7 +43,7 @@ class BlogManagerService
             'total' => $total,
             'published' => $published,
             'draft' => $draft,
-            'services' => BlogResource::collection($blogs),
+            'blogs' => BlogResource::collection($blogs),
         ];
 
         return $this->successResponse($data, 'Blog posts retrieved successfully.');

@@ -361,7 +361,7 @@ class AdminService
             'total' => $total,
             'published' => $published,
             'draft' => $draft,
-            'services' => SolutionResource::collection($solutions),
+            'solutions' => SolutionResource::collection($solutions),
         ];
 
         return $this->successResponse($data, 'Solutions retrieved successfully.');
@@ -475,7 +475,7 @@ class AdminService
             'total' => $total,
             'published' => $published,
             'draft' => $draft,
-            'services' => SitePageResource::collection($pages),
+            'pages' => SitePageResource::collection($pages),
         ];
 
         return $this->successResponse($data, 'Pages retrieved successfully.');
