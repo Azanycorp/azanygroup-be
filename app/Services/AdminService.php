@@ -478,7 +478,7 @@ class AdminService
             'services' => SitePageResource::collection($pages),
         ];
 
-        return $this->successResponse($data, 'Solutions retrieved successfully.');
+        return $this->successResponse($data, 'Pages retrieved successfully.');
     }
 
     public function getPageDetails(int $id): JsonResponse
@@ -504,7 +504,7 @@ class AdminService
         return $this->successResponse(null, 'Page record added successfully.');
     }
 
-    public function updatePgae(UpdatePageRequest $request, int $id): JsonResponse
+    public function updatePage(UpdatePageRequest $request, int $id): JsonResponse
     {
         $page = SitePage::query()->where('id', $id)->first();
         if (! $page) {

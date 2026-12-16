@@ -36,6 +36,14 @@ Route::prefix('admin')->middleware('auth:sanctum')->group(function (): void {
         Route::put('inbox-messages/{id}', 'updateInboxMessage');
         Route::post('inbox-messages/{id}/notes', 'addNote');
 
+        Route::prefix('pages')->group(function () {
+            Route::get('', 'allPages');
+            Route::post('add', 'addNewPage');
+            Route::get('/details/{id}', 'getPageDetails');
+            Route::put('/update/{id}', 'updatePage');
+            Route::delete('/delete/{id}', 'deletePage');
+        });
+
         Route::prefix('solutions')->group(function () {
             Route::get('', 'allSolutions');
             Route::post('add', 'addNewSolution');

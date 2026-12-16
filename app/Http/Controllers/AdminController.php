@@ -16,6 +16,8 @@ use App\Services\MediaManagerService;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use App\Http\Requests\UpdatePageRequest;
+use App\Http\Requests\NewPageRequest;
 
 class AdminController extends Controller
 {
@@ -130,6 +132,32 @@ class AdminController extends Controller
     public function deleteSolution(int $id): JsonResponse
     {
         return $this->adminService->deleteSolution($id);
+    }
+
+    // Site Pages section
+    public function allPages(Request $request): JsonResponse
+    {
+        return $this->adminService->allPages($request);
+    }
+
+    public function getPageDetails(int $id): JsonResponse
+    {
+        return $this->adminService->getPageDetails($id);
+    }
+
+    public function updatePage(UpdatePageRequest $request, int $id): JsonResponse
+    {
+        return $this->adminService->updatePage($request, $id);
+    }
+
+    public function addNewPage(NewPageRequest $request, #[CurrentUser()] User $user): JsonResponse
+    {
+        return $this->adminService->addNewPage($request, $user);
+    }
+
+    public function deletepage(int $id): JsonResponse
+    {
+        return $this->adminService->deletepage($id);
     }
 
     // Media Section
