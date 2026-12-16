@@ -15,8 +15,7 @@ class HomeController extends Controller
 {
     public function __construct(
         private readonly HomeService $homeService
-    ) {
-    }
+    ) {}
 
     public function migrate(): JsonResponse
     {
@@ -58,7 +57,7 @@ class HomeController extends Controller
         return $this->homeService->allBlogs();
     }
 
-    public function blogDetails($slug): JsonResponse
+    public function blogDetails(string $slug): JsonResponse
     {
         return $this->homeService->blogDetails($slug);
     }
@@ -68,7 +67,7 @@ class HomeController extends Controller
         return $this->homeService->allServices();
     }
 
-    public function serviceDetails($slug): JsonResponse
+    public function serviceDetails(string $slug): JsonResponse
     {
         return $this->homeService->serviceDetails($slug);
     }
@@ -78,7 +77,7 @@ class HomeController extends Controller
         return $this->homeService->allSolutions();
     }
 
-    public function solutionDetails($slug): JsonResponse
+    public function solutionDetails(string $slug): JsonResponse
     {
         return $this->homeService->solutionDetails($slug);
     }
@@ -88,7 +87,7 @@ class HomeController extends Controller
         return $this->homeService->allPages();
     }
 
-    public function pageDetails($category): JsonResponse
+    public function pageDetails(string $category): JsonResponse
     {
         return $this->homeService->pageDetails($category);
     }

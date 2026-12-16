@@ -3,12 +3,12 @@
 namespace App\Services;
 
 use App\Http\Requests\ProfileRequest;
+use App\Http\Requests\UserResetPassRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
 use App\Traits\HttpResponses;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
-use App\Http\Requests\UserResetPassRequest;
 
 class ProfileService
 {
@@ -25,8 +25,10 @@ class ProfileService
             'name' => $request->name,
             'email' => $request->email,
         ]);
+
         return $this->successResponse(null, 'Profile Updated successfully.');
     }
+
     public function changePassword(UserResetPassRequest $request, #[CurrentUser] User $user): JsonResponse
     {
         $user->update([

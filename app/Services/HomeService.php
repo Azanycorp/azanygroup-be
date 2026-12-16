@@ -8,10 +8,14 @@ use App\Http\Requests\InquiryRequest;
 use App\Http\Requests\JobApplicationRequest;
 use App\Http\Requests\NewsletterRequest;
 use App\Http\Requests\OpenApplicationRequest;
+use App\Http\Resources\BlogResource;
+use App\Http\Resources\FaqResource;
 use App\Http\Resources\OurServiceResource;
 use App\Http\Resources\SitePageResource;
 use App\Http\Resources\SolutionResource;
+use App\Models\Blog;
 use App\Models\Career;
+use App\Models\Faq;
 use App\Models\Inbox;
 use App\Models\NewsLetter;
 use App\Models\OurService;
@@ -19,13 +23,9 @@ use App\Models\SitePage;
 use App\Models\Solution;
 use App\Traits\HttpResponses;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Str;
-use App\Models\Faq;
-use Illuminate\Http\Request;
-use App\Http\Resources\FaqResource;
-use App\Http\Resources\BlogResource;
-use App\Models\Blog;
 
 class HomeService
 {
@@ -74,12 +74,12 @@ class HomeService
     public function storeJobApplication(JobApplicationRequest $request): JsonResponse
     {
         $job = Career::query()->find($request->job_id);
-        if (!$job) {
+        if (! $job) {
             return $this->errorResponse(null, 'Job not found.', 404);
         }
 
         /** @var Career $job */
-        if (!$job->is_active && $job->closing_date < date('Y-m-d')) {
+        if (! $job->is_active && $job->closing_date < date('Y-m-d')) {
             return $this->errorResponse(null, 'This Vacancy is no longer available.', 400);
         }
 
@@ -157,7 +157,7 @@ class HomeService
         return $this->successResponse(BlogResource::collection($blogs), 'Blog posts retrieved successfully.');
     }
 
-    public function blogDetails($slug): JsonResponse
+    public function blogDetails(string $slug): JsonResponse
     {
         $blog = Blog::query()->where('is_published', true)->where('slug', $slug)->firstOrFail();
 
@@ -171,7 +171,7 @@ class HomeService
         return $this->successResponse(OurServiceResource::collection($services), 'Services retrieved successfully.');
     }
 
-    public function serviceDetails($slug): JsonResponse
+    public function serviceDetails(string $slug): JsonResponse
     {
         $service = OurService::query()->where('is_published', true)->where('slug', $slug)->firstOrFail();
 
@@ -185,7 +185,7 @@ class HomeService
         return $this->successResponse(SolutionResource::collection($solutions), 'Solutions retrieved successfully.');
     }
 
-    public function solutionDetails($slug): JsonResponse
+    public function solutionDetails(string $slug): JsonResponse
     {
         $solution = Solution::query()->where('is_published', true)->where('slug', $slug)->firstOrFail();
 
@@ -199,7 +199,7 @@ class HomeService
         return $this->successResponse(SitePageResource::collection($pages), 'Pages retrieved successfully.');
     }
 
-    public function pageDetails($category): JsonResponse
+    public function pageDetails(string $category): JsonResponse
     {
         $page = SitePage::query()->where('is_published', true)->where('category', $category)->firstOrFail();
 

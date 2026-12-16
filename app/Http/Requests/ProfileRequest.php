@@ -14,7 +14,7 @@ class ProfileRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'email','string', 'max:255'],
+            'email' => ['required', 'email', 'string', 'max:255'],
             'name' => ['required', 'string', 'max:255'],
         ];
     }

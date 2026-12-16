@@ -6,16 +6,19 @@ use App\Enum\InboxCategory;
 use App\Enum\InboxStatus;
 use App\Http\Requests\AddNoteRequest;
 use App\Http\Requests\FaqRequest;
+use App\Http\Requests\NewPageRequest;
 use App\Http\Requests\NewSolutionRequest;
 use App\Http\Requests\OurServiceRequest;
 use App\Http\Requests\UpdateInboxRequest;
 use App\Http\Requests\UpdateOurServiceRequest;
+use App\Http\Requests\UpdatePageRequest;
 use App\Http\Requests\UpdateSolutionRequest;
 use App\Http\Resources\ActivityLogResource;
 use App\Http\Resources\BlogResource;
 use App\Http\Resources\FaqResource;
 use App\Http\Resources\InboxResource;
 use App\Http\Resources\OurServiceResource;
+use App\Http\Resources\SitePageResource;
 use App\Http\Resources\SolutionResource;
 use App\Models\ActivityLog;
 use App\Models\Blog;
@@ -25,6 +28,7 @@ use App\Models\Inbox;
 use App\Models\MediaRoom;
 use App\Models\NewsLetter;
 use App\Models\OurService;
+use App\Models\SitePage;
 use App\Models\Solution;
 use App\Models\User;
 use App\Traits\CreateActivityLog;
@@ -32,10 +36,6 @@ use App\Traits\HttpResponses;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use App\Models\SitePage;
-use App\Http\Requests\NewPageRequest;
-use App\Http\Requests\UpdatePageRequest;
-use App\Http\Resources\SitePageResource;
 
 class AdminService
 {
@@ -56,7 +56,7 @@ class AdminService
 
     public function dashboard(): JsonResponse
     {
-        $messages = Inbox::query()->where('status', InboxStatus::NEW ->value)->count();
+        $messages = Inbox::query()->where('status', InboxStatus::NEW->value)->count();
         $publishedBlogs = Blog::query()->where('is_published', true)->count();
         $unpublishedBlogs = Blog::query()->where('is_published', false)->count();
 
@@ -124,7 +124,7 @@ class AdminService
     public function getInboxMessage(int $id): JsonResponse
     {
         $inbox = Inbox::with('notes')->where('id', $id)->first();
-        if (!$inbox) {
+        if (! $inbox) {
             return $this->errorResponse(null, 'Inbox message not found.', 404);
         }
 
@@ -134,7 +134,7 @@ class AdminService
     public function updateInboxMessage(UpdateInboxRequest $request, int $id): JsonResponse
     {
         $inbox = Inbox::query()->where('id', $id)->first();
-        if (!$inbox) {
+        if (! $inbox) {
             return $this->errorResponse(null, 'Inbox message not found.', 404);
         }
         $inbox->update(['status' => $request->status]);
@@ -147,7 +147,7 @@ class AdminService
     {
         $inbox = Inbox::query()->where('id', $id)->first();
 
-        if (!$inbox) {
+        if (! $inbox) {
             return $this->errorResponse(null, 'Inbox message not found.', 404);
         }
 
@@ -183,7 +183,7 @@ class AdminService
     public function getFaq(int $id): JsonResponse
     {
         $faq = Faq::query()->where('id', $id)->first();
-        if (!$faq) {
+        if (! $faq) {
             return $this->errorResponse(null, 'Faq item not found.', 404);
         }
 
@@ -193,7 +193,7 @@ class AdminService
     public function updateFaq(FaqRequest $request, int $id): JsonResponse
     {
         $faq = Faq::query()->where('id', $id)->first();
-        if (!$faq) {
+        if (! $faq) {
             return $this->errorResponse(null, 'Faq item not found.', 404);
         }
         $faq->update([
@@ -222,7 +222,7 @@ class AdminService
     public function deleteFaq(int $id): JsonResponse
     {
         $faq = Faq::query()->where('id', $id)->first();
-        if (!$faq) {
+        if (! $faq) {
             return $this->errorResponse(null, 'Faq item not found.', 404);
         }
         $faq->delete();
@@ -267,7 +267,7 @@ class AdminService
     public function getServiceDetails(int $id): JsonResponse
     {
         $data = OurService::query()->where('id', $id)->first();
-        if (!$data) {
+        if (! $data) {
             return $this->errorResponse(null, 'Service record not found.', 404);
         }
 
@@ -282,7 +282,7 @@ class AdminService
             'slug' => $request->slug,
         ]);
 
-        $this->createLog($user, 'Added new service record with ID: ' . OurService::query()->latest()->first()->id);
+        $this->createLog($user, 'Added new service record with ID: '.OurService::query()->latest()->first()->id);
 
         return $this->successResponse(null, 'Service record added successfully.');
     }
@@ -290,7 +290,7 @@ class AdminService
     public function updateService(UpdateOurServiceRequest $request, int $id): JsonResponse
     {
         $data = OurService::query()->where('id', $id)->first();
-        if (!$data) {
+        if (! $data) {
             return $this->errorResponse(null, 'Service record not found.', 404);
         }
 
@@ -328,7 +328,7 @@ class AdminService
     public function deleteService(int $id): JsonResponse
     {
         $data = OurService::query()->where('id', $id)->first();
-        if (!$data) {
+        if (! $data) {
             return $this->errorResponse(null, 'service record not found.', 404);
         }
 
@@ -375,7 +375,7 @@ class AdminService
     public function getSolutionDetails(int $id): JsonResponse
     {
         $data = Solution::query()->where('id', $id)->first();
-        if (!$data) {
+        if (! $data) {
             return $this->errorResponse(null, 'Solution record not found.', 404);
         }
 
@@ -389,7 +389,7 @@ class AdminService
             'slug' => $request->slug,
         ]);
 
-        $this->createLog($user, 'Added new Solution record with ID: ' . Solution::query()->latest()->first()->id);
+        $this->createLog($user, 'Added new Solution record with ID: '.Solution::query()->latest()->first()->id);
 
         return $this->successResponse(null, 'Solution record added successfully.');
     }
@@ -397,7 +397,7 @@ class AdminService
     public function updateSolution(UpdateSolutionRequest $request, int $id): JsonResponse
     {
         $solution = Solution::query()->where('id', $id)->first();
-        if (!$solution) {
+        if (! $solution) {
             return $this->errorResponse(null, 'Solution record not found.', 404);
         }
 
@@ -442,7 +442,7 @@ class AdminService
     public function deleteSolution(int $id): JsonResponse
     {
         $solution = Solution::query()->where('id', $id)->first();
-        if (!$solution) {
+        if (! $solution) {
             return $this->errorResponse(null, 'Solution record not found.', 404);
         }
 
@@ -489,7 +489,7 @@ class AdminService
     public function getPageDetails(int $id): JsonResponse
     {
         $page = SitePage::query()->where('id', $id)->first();
-        if (!$page) {
+        if (! $page) {
             return $this->errorResponse(null, 'Page record not found.', 404);
         }
 
@@ -504,7 +504,7 @@ class AdminService
             'slug' => $request->slug,
         ]);
 
-        $this->createLog($user, 'Added new Page record with ID: ' . SitePage::query()->latest()->first()->id);
+        $this->createLog($user, 'Added new Page record with ID: '.SitePage::query()->latest()->first()->id);
 
         return $this->successResponse(null, 'Page record added successfully.');
     }
@@ -512,7 +512,7 @@ class AdminService
     public function updatePage(UpdatePageRequest $request, int $id): JsonResponse
     {
         $page = SitePage::query()->where('id', $id)->first();
-        if (!$page) {
+        if (! $page) {
             return $this->errorResponse(null, 'Page record not found.', 404);
         }
 
@@ -534,7 +534,6 @@ class AdminService
             'highlighted_word' => $request->highlighted_word ?? $page->highlighted_word,
             'eye_brow' => $request->eye_brow ?? $page->eye_brow,
             'category' => $request->category ?? $page->category,
-            'tag_line' => $request->tag_line ?? $page->tag_line,
             'headline' => $request->headline ?? $page->headline,
             'is_published' => $request->is_published ?? $page->is_published,
         ]);
@@ -547,7 +546,7 @@ class AdminService
     public function deletePage(int $id): JsonResponse
     {
         $page = SitePage::query()->where('id', $id)->first();
-        if (!$page) {
+        if (! $page) {
             return $this->errorResponse(null, 'Page record not found.', 404);
         }
 
