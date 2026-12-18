@@ -13,7 +13,6 @@ use App\Traits\HttpResponses;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 
 class BlogManagerService
 {
@@ -21,6 +20,10 @@ class BlogManagerService
 
     public function allBlogs(Request $request): JsonResponse
     {
+        $total = Blog::query()->count();
+        $published = Blog::query()->where('is_published', true)->count();
+        $draft = Blog::query()->where('is_published', false)->count();
+
         $query = Blog::query()
             ->when($request->filled('search'), function ($q) use ($request) {
                 $search = "%{$request->search}%";
@@ -28,11 +31,22 @@ class BlogManagerService
                     $subQuery->where('title', 'like', $search)
                         ->orWhere('category', 'like', $search);
                 });
-            });
+            })->when(
+                $request->filled('status') && $request->input('status') !== 'all',
+                function ($q) use ($request) {
+                    $q->where('is_published', $request->input('status'));
+                }
+            );
 
-        $inbox = $query->latest()->paginate($request->input('per_page', 10));
+        $blogs = $query->latest()->paginate($request->input('per_page', 10));
+        $data = [
+            'total' => $total,
+            'published' => $published,
+            'draft' => $draft,
+            'blogs' => BlogResource::collection($blogs),
+        ];
 
-        return $this->paginatedResponse(BlogResource::collection($inbox), 'Blog posts retrieved successfully.');
+        return $this->successResponse($data, 'Blog posts retrieved successfully.');
     }
 
     public function getBlogDetails(int $id): JsonResponse
@@ -47,22 +61,19 @@ class BlogManagerService
 
     public function addNewBlog(NewBlogRequest $request, #[CurrentUser()] User $user): JsonResponse
     {
-        $social_image = MediaRoom::query()->where('id', $request->social_image_id)->first()?->file_path;
-        $cover_image = MediaRoom::query()->where('id', $request->cover_image_id)->first()?->file_path;
 
         Blog::query()->create([
             'title' => $request->title,
             'short_description' => $request->short_description,
             'author' => $user->name,
-            'slug' => Str::slug($request->title).'-'.Str::random(6),
-            'content' => $request->long_description,
-            'tags' => $request->tags,
-            'meta_title' => $request->meta_title,
-            'meta_description' => $request->meta_description,
-            'cover_image' => $cover_image,
-            'social_image' => $social_image,
-            'category' => $request->category,
-            'is_published' => $request->is_published,
+            'slug' => $request->slug,
+            'content' => $request->short_description,
+            'tags' => $request->title,
+            'meta_title' => $request->title,
+            'meta_description' => $request->title,
+            'cover_image' => $request->short_description,
+            'social_image' => $request->short_description,
+            'category' => $request->short_description,
         ]);
         $this->createLog($user, 'Added new blog post with ID: '.Blog::query()->latest()->first()->id);
 
@@ -90,7 +101,6 @@ class BlogManagerService
             'social_image' => $social_image,
             'cover_image' => $cover_image,
             'short_description' => $request->short_description ?? $blog->short_description,
-            'slug' => Str::slug($request->title ?? $blog->title).'-'.Str::random(6),
             'content' => $request->long_description ?? $blog->content,
             'category' => $request->category ?? $blog->category,
             'is_published' => $request->is_published ?? $blog->is_published,
