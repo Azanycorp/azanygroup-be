@@ -5,7 +5,13 @@ namespace App\Http\Controllers;
 use App\Http\Requests\AddNoteRequest;
 use App\Http\Requests\FaqRequest;
 use App\Http\Requests\MediaRequest;
+use App\Http\Requests\NewPageRequest;
+use App\Http\Requests\NewSolutionRequest;
+use App\Http\Requests\OurServiceRequest;
 use App\Http\Requests\UpdateInboxRequest;
+use App\Http\Requests\UpdateOurServiceRequest;
+use App\Http\Requests\UpdatePageRequest;
+use App\Http\Requests\UpdateSolutionRequest;
 use App\Models\User;
 use App\Services\AdminService;
 use App\Services\MediaManagerService;
@@ -74,6 +80,84 @@ class AdminController extends Controller
     public function deleteFaq(int $id): JsonResponse
     {
         return $this->adminService->deleteFaq($id);
+    }
+
+    // Our service section
+    public function allServices(Request $request): JsonResponse
+    {
+        return $this->adminService->allServices($request);
+    }
+
+    public function getServiceDetails(int $id): JsonResponse
+    {
+        return $this->adminService->getServiceDetails($id);
+    }
+
+    public function updateService(UpdateOurServiceRequest $request, int $id): JsonResponse
+    {
+        return $this->adminService->updateService($request, $id);
+    }
+
+    public function addNewService(OurServiceRequest $request, #[CurrentUser()] User $user): JsonResponse
+    {
+        return $this->adminService->addNewService($request, $user);
+    }
+
+    public function deleteService(int $id): JsonResponse
+    {
+        return $this->adminService->deleteService($id);
+    }
+
+    // Our Solution section
+    public function allSolutions(Request $request): JsonResponse
+    {
+        return $this->adminService->allSolutions($request);
+    }
+
+    public function getSolutionDetails(int $id): JsonResponse
+    {
+        return $this->adminService->getSolutionDetails($id);
+    }
+
+    public function updateSolution(UpdateSolutionRequest $request, int $id): JsonResponse
+    {
+        return $this->adminService->updateSolution($request, $id);
+    }
+
+    public function addNewSolution(NewSolutionRequest $request, #[CurrentUser()] User $user): JsonResponse
+    {
+        return $this->adminService->addNewSolution($request, $user);
+    }
+
+    public function deleteSolution(int $id): JsonResponse
+    {
+        return $this->adminService->deleteSolution($id);
+    }
+
+    // Site Pages section
+    public function allPages(Request $request): JsonResponse
+    {
+        return $this->adminService->allPages($request);
+    }
+
+    public function getPageDetails(int $id): JsonResponse
+    {
+        return $this->adminService->getPageDetails($id);
+    }
+
+    public function updatePage(UpdatePageRequest $request, int $id): JsonResponse
+    {
+        return $this->adminService->updatePage($request, $id);
+    }
+
+    public function addNewPage(NewPageRequest $request, #[CurrentUser()] User $user): JsonResponse
+    {
+        return $this->adminService->addNewPage($request, $user);
+    }
+
+    public function deletepage(int $id): JsonResponse
+    {
+        return $this->adminService->deletepage($id);
     }
 
     // Media Section

@@ -5,6 +5,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CareerBlogManagerController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TeamManagerController;
 use Illuminate\Support\Facades\Route;
 
 Route::controller(HomeController::class)->group(function () {
@@ -14,6 +15,26 @@ Route::controller(HomeController::class)->group(function () {
     Route::post('open-application', 'storeOpenApplication');
     Route::post('newsletter', 'storeNewsletterSubscription');
     Route::post('job-application', 'storeJobApplication');
+
+    Route::prefix('blogs')->group(function () {
+        Route::get('', 'allBlogs');
+        Route::get('/details/{slug}', 'blogDetails');
+    });
+    Route::prefix('services')->group(function () {
+        Route::get('', 'allServices');
+        Route::get('/details/{slug}', 'ServiceDetails');
+    });
+    Route::prefix('pages')->group(function () {
+        Route::get('', 'allPages');
+        Route::get('/details/{category}', 'PageDetails');
+    });
+    Route::prefix('solutions')->group(function () {
+        Route::get('', 'allSolutions');
+        Route::get('/details/{slug}', 'SolutionDetails');
+    });
+    Route::prefix('faq')->group(function () {
+        Route::get('', 'allFaq');
+    });
 });
 
 Route::prefix('auth')->group(function (): void {
@@ -35,6 +56,30 @@ Route::prefix('admin')->middleware('auth:sanctum')->group(function (): void {
         Route::put('inbox-messages/{id}', 'updateInboxMessage');
         Route::post('inbox-messages/{id}/notes', 'addNote');
 
+        Route::prefix('pages')->group(function () {
+            Route::get('', 'allPages');
+            Route::post('add', 'addNewPage');
+            Route::get('/details/{id}', 'getPageDetails');
+            Route::put('/update/{id}', 'updatePage');
+            Route::delete('/delete/{id}', 'deletePage');
+        });
+
+        Route::prefix('solutions')->group(function () {
+            Route::get('', 'allSolutions');
+            Route::post('add', 'addNewSolution');
+            Route::get('/details/{id}', 'getSolutionDetails');
+            Route::put('/update/{id}', 'updateSolution');
+            Route::delete('/delete/{id}', 'deleteSolution');
+        });
+
+        Route::prefix('services')->group(function () {
+            Route::get('', 'allServices');
+            Route::post('add', 'addNewService');
+            Route::get('/details/{id}', 'getServiceDetails');
+            Route::put('/update/{id}', 'updateService');
+            Route::delete('/delete/{id}', 'deleteService');
+        });
+
         Route::prefix('faq')->group(function () {
             Route::get('', 'allFaq');
             Route::post('add', 'addFaq');
@@ -49,6 +94,17 @@ Route::prefix('admin')->middleware('auth:sanctum')->group(function (): void {
             Route::get('/details/{id}', 'getPhotoDetails');
             Route::put('/update/{id}', 'updatePhoto');
             Route::delete('/delete/{id}', 'deletePhoto');
+        });
+    });
+
+    Route::controller(TeamManagerController::class)->group(function () {
+
+        Route::prefix('team')->group(function () {
+            Route::get('', 'allTeams');
+            Route::post('add', 'addTeam');
+            Route::get('/details/{id}', 'getTeamDetails');
+            Route::put('/update/{id}', 'updateTeam');
+            Route::delete('/delete/{id}', 'deleteTeam');
         });
     });
 
@@ -71,6 +127,8 @@ Route::prefix('admin')->middleware('auth:sanctum')->group(function (): void {
 
     Route::prefix('profile')->controller(ProfileController::class)->group(function () {
         Route::get('', 'profile');
+        Route::post('update', 'updateProfile');
+        Route::post('update-password', 'changePassword');
 
         Route::post('logout', 'logout');
     });
