@@ -312,6 +312,7 @@ class AdminService
             'visibility' => $request->visibility ?? $data->visibility,
             'highlighted_word' => $request->highlighted_word ?? $data->highlighted_word,
             'eye_brow' => $request->eye_brow ?? $data->eye_brow,
+            'accent_colour' => $request->accent_colour ?? $data->accent_colour,
             'icon' => $request->icon ?? $data->icon,
             'headline' => $request->headline ?? $data->headline,
             'heading' => $request->heading ?? $data->heading,

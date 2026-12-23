@@ -37,6 +37,7 @@ class OurServiceResource extends JsonResource
             'description' => $this->description,
             'headline' => $this->headline,
             'heading' => $this->heading,
+            'accent_colour' => $this->accent_colour,
             'is_published' => $this->is_published,
         ];
     }

@@ -44,6 +44,10 @@ class HomeService
 
     public function addContactMessage(ContactUsRequest $request): JsonResponse
     {
+        if (!$request->is_accepted) {
+            return $this->errorResponse(null, 'Kindly accept our terms before proceeding');
+        }
+        
         Inbox::query()->create([
             'name' => ucfirst($request->name),
             'phone' => $request->phone,
@@ -59,6 +63,10 @@ class HomeService
 
     public function storeInquiryMessage(InquiryRequest $request): JsonResponse
     {
+        if (!$request->is_accepted) {
+            return $this->errorResponse(null, 'Kindly accept our terms before proceeding');
+        }
+
         Inbox::query()->create([
             'role' => $request->role,
             'name' => ucfirst($request->name),
@@ -75,6 +83,10 @@ class HomeService
 
     public function storeJobApplication(JobApplicationRequest $request): JsonResponse
     {
+        if (!$request->is_accepted) {
+            return $this->errorResponse(null, 'Kindly accept our terms before proceeding');
+        }
+
         $job = Career::query()->find($request->job_id);
         if (! $job) {
             return $this->errorResponse(null, 'Job not found.', 404);
@@ -104,6 +116,9 @@ class HomeService
 
     public function storeOpenApplication(OpenApplicationRequest $request): JsonResponse
     {
+        if (!$request->is_accepted) {
+            return $this->errorResponse(null, 'Kindly accept our terms before proceeding');
+        }
         $resume_url = $request->hasFile('resume') ? upload_image($request->file('resume'), 'resumes') : null;
 
         Inbox::query()->create([

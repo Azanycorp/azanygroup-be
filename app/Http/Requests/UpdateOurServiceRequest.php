@@ -27,6 +27,7 @@ class UpdateOurServiceRequest extends FormRequest
             'visibility' => ['required', 'string'],
             'highlighted_word' => ['required', 'string'],
             'eye_brow' => ['required', 'string'],
+            'accent_colour' => ['required', 'string'],
             'icon' => ['required', 'string'],
             'headline' => ['required', 'string'],
             'heading' => ['required', 'string'],
