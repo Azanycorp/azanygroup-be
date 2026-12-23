@@ -24,6 +24,7 @@ use Illuminate\Database\Eloquent\Model;
     'button_label',
     'button_link',
     'features',
+    'accent_colour',
     'is_published',
 ])]
 class OurService extends Model
