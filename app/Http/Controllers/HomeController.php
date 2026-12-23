@@ -91,6 +91,7 @@ class HomeController extends Controller
     {
         return $this->homeService->pageDetails($slug);
     }
+
     public function allTeams(): JsonResponse
     {
         return $this->homeService->allTeams();

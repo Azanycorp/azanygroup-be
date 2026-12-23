@@ -77,9 +77,9 @@ class TeamManagerService
         if (! $team) {
             return $this->errorResponse(null, 'Team Member not found.', 404);
         }
-        
-        $request->validate([           
-            'email' => 'required|unique:teams,email,' . $id
+
+        $request->validate([
+            'email' => 'required|unique:teams,email,'.$id,
         ]);
 
         $social_image = $request->social_image_id

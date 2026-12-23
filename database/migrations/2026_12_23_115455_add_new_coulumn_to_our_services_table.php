@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('our_services', function (Blueprint $table) {
-             $table->string('accent_colour')->nullable();
+            $table->string('accent_colour')->nullable();
         });
     }
 
@@ -22,7 +22,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('our_services', function (Blueprint $table) {
-           $table->dropColumn('accent_colour');
+            $table->dropColumn('accent_colour');
         });
     }
 };

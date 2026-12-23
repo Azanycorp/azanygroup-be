@@ -31,9 +31,9 @@ class BlogResource extends JsonResource
             'cover_image' => $this->cover_image,
             'social_image' => $this->social_image,
             'category' => $this->category,
-            'published_date'=> $this->published_date,
-            'reading_time'=> $this->reading_time,
-            'featured_status'=> $this->featured_status,
+            'published_date' => $this->published_date,
+            'reading_time' => $this->reading_time,
+            'featured_status' => $this->featured_status,
             'is_published' => $this->is_published,
         ];
     }

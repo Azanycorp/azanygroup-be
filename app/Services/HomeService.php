@@ -13,6 +13,7 @@ use App\Http\Resources\FaqResource;
 use App\Http\Resources\OurServiceResource;
 use App\Http\Resources\SitePageResource;
 use App\Http\Resources\SolutionResource;
+use App\Http\Resources\TeamResource;
 use App\Models\Blog;
 use App\Models\Career;
 use App\Models\Faq;
@@ -21,13 +22,12 @@ use App\Models\NewsLetter;
 use App\Models\OurService;
 use App\Models\SitePage;
 use App\Models\Solution;
+use App\Models\Team;
 use App\Traits\HttpResponses;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Str;
-use App\Models\Team;
-use App\Http\Resources\TeamResource;
 
 class HomeService
 {
@@ -44,10 +44,10 @@ class HomeService
 
     public function addContactMessage(ContactUsRequest $request): JsonResponse
     {
-        if (!$request->is_accepted) {
+        if (! $request->is_accepted) {
             return $this->errorResponse(null, 'Kindly accept our terms before proceeding');
         }
-        
+
         Inbox::query()->create([
             'name' => ucfirst($request->name),
             'phone' => $request->phone,
@@ -63,7 +63,7 @@ class HomeService
 
     public function storeInquiryMessage(InquiryRequest $request): JsonResponse
     {
-        if (!$request->is_accepted) {
+        if (! $request->is_accepted) {
             return $this->errorResponse(null, 'Kindly accept our terms before proceeding');
         }
 
@@ -83,7 +83,7 @@ class HomeService
 
     public function storeJobApplication(JobApplicationRequest $request): JsonResponse
     {
-        if (!$request->is_accepted) {
+        if (! $request->is_accepted) {
             return $this->errorResponse(null, 'Kindly accept our terms before proceeding');
         }
 
@@ -116,7 +116,7 @@ class HomeService
 
     public function storeOpenApplication(OpenApplicationRequest $request): JsonResponse
     {
-        if (!$request->is_accepted) {
+        if (! $request->is_accepted) {
             return $this->errorResponse(null, 'Kindly accept our terms before proceeding');
         }
         $resume_url = $request->hasFile('resume') ? upload_image($request->file('resume'), 'resumes') : null;
@@ -222,6 +222,7 @@ class HomeService
 
         return $this->successResponse(new SitePageResource($page), 'Page details retrieved successfully.');
     }
+
     public function allTeams(): JsonResponse
     {
         $teams = Team::query()->where('is_published', true)->latest()->get();
@@ -231,7 +232,7 @@ class HomeService
 
     public function TeamDetails(int $id): JsonResponse
     {
-        $team = Team::query()->where('id',$id)->firstOrFail();
+        $team = Team::query()->where('id', $id)->firstOrFail();
 
         return $this->successResponse(new TeamResource($team), 'Team member details retrieved successfully.');
     }
