@@ -26,11 +26,15 @@ Route::controller(HomeController::class)->group(function () {
     });
     Route::prefix('pages')->group(function () {
         Route::get('', 'allPages');
-        Route::get('/details/{category}', 'PageDetails');
+        Route::get('/details/{slug}', 'PageDetails');
     });
     Route::prefix('solutions')->group(function () {
         Route::get('', 'allSolutions');
         Route::get('/details/{slug}', 'SolutionDetails');
+    });
+    Route::prefix('teams')->group(function () {
+        Route::get('', 'allTeams');
+        Route::get('/details/{id}', 'TeamDetails');
     });
     Route::prefix('faq')->group(function () {
         Route::get('', 'allFaq');

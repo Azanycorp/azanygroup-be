@@ -15,6 +15,7 @@ class UserResetPassRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'old_password' => ['required'],
             'password' => ['required', 'confirmed', 'min:8'],
         ];
     }

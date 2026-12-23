@@ -26,6 +26,7 @@ use Illuminate\Database\Eloquent\Model;
     'web_link',
     'button_link',
     'tags',
+    'category',
     'is_published',
 ])]
 class Solution extends Model
