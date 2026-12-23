@@ -40,6 +40,7 @@ class SolutionResource extends JsonResource
             'tag_line' => $this->tag_line,
             'headline' => $this->headline,
             'heading' => $this->heading,
+            'description' => $this->description,
             'is_published' => $this->is_published,
         ];
     }

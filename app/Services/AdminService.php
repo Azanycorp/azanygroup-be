@@ -540,7 +540,7 @@ class AdminService
 
         $this->createLog(auth()->user(), "Updated Page record with ID: $id");
 
-        return $this->successResponse(null, 'Our Solution details updated successfully.');
+        return $this->successResponse(null, 'Page details updated successfully.');
     }
 
     public function deletePage(int $id): JsonResponse
