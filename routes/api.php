@@ -26,7 +26,7 @@ Route::controller(HomeController::class)->group(function () {
     });
     Route::prefix('pages')->group(function () {
         Route::get('', 'allPages');
-        Route::get('/details/{category}', 'PageDetails');
+        Route::get('/details/{slug}', 'PageDetails');
     });
     Route::prefix('solutions')->group(function () {
         Route::get('', 'allSolutions');

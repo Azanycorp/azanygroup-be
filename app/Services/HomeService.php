@@ -201,9 +201,9 @@ class HomeService
         return $this->successResponse(SitePageResource::collection($pages), 'Pages retrieved successfully.');
     }
 
-    public function pageDetails(string $category): JsonResponse
+    public function pageDetails(string $slug): JsonResponse
     {
-        $page = SitePage::query()->where('is_published', true)->where('category', $category)->firstOrFail();
+        $page = SitePage::query()->where('is_published', true)->where('slug', $slug)->firstOrFail();
 
         return $this->successResponse(new SitePageResource($page), 'Page details retrieved successfully.');
     }
