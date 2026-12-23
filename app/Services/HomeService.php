@@ -169,9 +169,9 @@ class HomeService
 
     public function allBlogs(): JsonResponse
     {
-        $blogs = Blog::query()->where('is_published', true)->latest()->get();
+        $blogs = Blog::query()->where('is_published', true)->latest()->paginate(request()->input('per_page', 10));
 
-        return $this->successResponse(BlogResource::collection($blogs), 'Blog posts retrieved successfully.');
+        return $this->paginatedResponse(BlogResource::collection($blogs), 'Blog posts retrieved successfully.');
     }
 
     public function blogDetails(string $slug): JsonResponse

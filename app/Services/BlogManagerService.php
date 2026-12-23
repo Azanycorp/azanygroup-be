@@ -100,7 +100,7 @@ class BlogManagerService
             'tags' => $request->tags ?? $blog->tags,
             'social_image' => $social_image,
             'cover_image' => $cover_image,
-            'published_date' => now(),
+            'published_date' => $request->is_published ? now() : null,
             'reading_time' => $request->reading_time,
             'featured_status' => $request->featured_status,
             'short_description' => $request->short_description ?? $blog->short_description,
