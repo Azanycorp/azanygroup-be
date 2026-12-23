@@ -91,4 +91,13 @@ class HomeController extends Controller
     {
         return $this->homeService->pageDetails($category);
     }
+    public function allTeams(): JsonResponse
+    {
+        return $this->homeService->allTeams();
+    }
+
+    public function teamDetails(int $id): JsonResponse
+    {
+        return $this->homeService->teamDetails($id);
+    }
 }

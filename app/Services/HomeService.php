@@ -26,6 +26,8 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Str;
+use App\Models\Team;
+use App\Http\Resources\TeamResource;
 
 class HomeService
 {
@@ -204,5 +206,18 @@ class HomeService
         $page = SitePage::query()->where('is_published', true)->where('category', $category)->firstOrFail();
 
         return $this->successResponse(new SitePageResource($page), 'Page details retrieved successfully.');
+    }
+    public function allTeams(): JsonResponse
+    {
+        $teams = Team::query()->where('is_published', true)->latest()->get();
+
+        return $this->successResponse(TeamResource::collection($teams), 'Team Members retrieved successfully.');
+    }
+
+    public function TeamDetails(int $id): JsonResponse
+    {
+        $team = Team::query()->where('id',$id)->firstOrFail();
+
+        return $this->successResponse(new TeamResource($team), 'Team member details retrieved successfully.');
     }
 }

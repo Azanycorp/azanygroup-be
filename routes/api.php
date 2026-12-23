@@ -32,6 +32,10 @@ Route::controller(HomeController::class)->group(function () {
         Route::get('', 'allSolutions');
         Route::get('/details/{slug}', 'SolutionDetails');
     });
+    Route::prefix('teams')->group(function () {
+        Route::get('', 'allTeams');
+        Route::get('/details/{id}', 'TeamDetails');
+    });
     Route::prefix('faq')->group(function () {
         Route::get('', 'allFaq');
     });
