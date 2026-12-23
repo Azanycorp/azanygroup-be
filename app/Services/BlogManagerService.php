@@ -64,16 +64,16 @@ class BlogManagerService
 
         Blog::query()->create([
             'title' => $request->title,
-            'short_description' => $request->short_description,
+            'short_description' => $request->title,
             'author' => $user->name,
             'slug' => $request->slug,
-            'content' => $request->short_description,
+            'content' => $request->title,
             'tags' => $request->title,
             'meta_title' => $request->title,
             'meta_description' => $request->title,
-            'cover_image' => $request->short_description,
-            'social_image' => $request->short_description,
-            'category' => $request->short_description,
+            'cover_image' => $request->title,
+            'social_image' => $request->title,
+            'category' => $request->title,
         ]);
         $this->createLog($user, 'Added new blog post with ID: '.Blog::query()->latest()->first()->id);
 
@@ -100,6 +100,9 @@ class BlogManagerService
             'tags' => $request->tags ?? $blog->tags,
             'social_image' => $social_image,
             'cover_image' => $cover_image,
+            'published_date' => $request->is_published ? now() : null,
+            'reading_time' => $request->reading_time,
+            'featured_status' => $request->featured_status,
             'short_description' => $request->short_description ?? $blog->short_description,
             'content' => $request->long_description ?? $blog->content,
             'category' => $request->category ?? $blog->category,

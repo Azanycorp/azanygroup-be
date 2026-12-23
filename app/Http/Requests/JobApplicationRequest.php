@@ -23,6 +23,7 @@ class JobApplicationRequest extends FormRequest
             'social_media_url' => ['nullable', 'string', 'max:255', 'url'],
             'resume' => ['required', 'file', 'mimes:pdf,doc,docx', 'max:2048'],
             'message' => ['required', 'string', 'max:255'],
+            'is_accepted' => ['required', 'boolean'],
         ];
     }
 }

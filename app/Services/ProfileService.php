@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Traits\HttpResponses;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Hash;
 
 class ProfileService
 {
@@ -31,6 +32,10 @@ class ProfileService
 
     public function changePassword(UserResetPassRequest $request, #[CurrentUser] User $user): JsonResponse
     {
+        if (! Hash::check($request->old_password, $user->password)) {
+            return $this->errorResponse(null, 'Old password does not match.', 400);
+        }
+
         $user->update([
             'password' => bcrypt($request->password),
         ]);

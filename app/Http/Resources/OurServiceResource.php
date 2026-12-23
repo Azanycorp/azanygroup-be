@@ -34,8 +34,10 @@ class OurServiceResource extends JsonResource
             'highlighted_word' => $this->highlighted_word,
             'eye_brow' => $this->eye_brow,
             'icon' => $this->icon,
+            'description' => $this->description,
             'headline' => $this->headline,
             'heading' => $this->heading,
+            'accent_colour' => $this->accent_colour,
             'is_published' => $this->is_published,
         ];
     }

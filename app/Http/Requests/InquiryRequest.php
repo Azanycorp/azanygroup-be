@@ -21,6 +21,7 @@ class InquiryRequest extends FormRequest
             'reason' => ['required', 'string', 'max:255'],
             'company_name' => ['nullable', 'string', 'max:255'],
             'message' => ['required', 'string', 'max:255'],
+            'is_accepted' => ['required', 'boolean'],
         ];
     }
 }

@@ -32,6 +32,7 @@ class SitePageResource extends JsonResource
             'highlighted_word' => $this->highlighted_word,
             'eye_brow' => $this->eye_brow,
             'headline' => $this->headline,
+            'body' => $this->body,
             'is_published' => $this->is_published,
         ];
     }
