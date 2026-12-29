@@ -162,9 +162,9 @@ class HomeService
                 }
             );
 
-        $faq = $query->latest()->get();
+        $faq = $query->latest()->paginate(request()->input('per_page', 10));
 
-        return $this->successResponse(FaqResource::collection($faq), 'Faq items retrieved successfully.');
+        return $this->paginatedResponse(FaqResource::collection($faq), 'Faq items retrieved successfully.');
     }
 
     public function allBlogs(): JsonResponse
@@ -183,9 +183,9 @@ class HomeService
 
     public function allServices(): JsonResponse
     {
-        $services = OurService::query()->where('is_published', true)->latest()->get();
+        $services = OurService::query()->where('is_published', true)->latest()->paginate(request()->input('per_page', 10));
 
-        return $this->successResponse(OurServiceResource::collection($services), 'Services retrieved successfully.');
+        return $this->paginatedResponse(OurServiceResource::collection($services), 'Services retrieved successfully.');
     }
 
     public function serviceDetails(string $slug): JsonResponse
@@ -197,9 +197,9 @@ class HomeService
 
     public function allSolutions(): JsonResponse
     {
-        $solutions = Solution::query()->where('is_published', true)->latest()->get();
+        $solutions = Solution::query()->where('is_published', true)->latest()->paginate(request()->input('per_page', 10));
 
-        return $this->successResponse(SolutionResource::collection($solutions), 'Solutions retrieved successfully.');
+        return $this->paginatedResponse(SolutionResource::collection($solutions), 'Solutions retrieved successfully.');
     }
 
     public function solutionDetails(string $slug): JsonResponse
@@ -211,9 +211,9 @@ class HomeService
 
     public function allPages(): JsonResponse
     {
-        $pages = SitePage::query()->where('is_published', true)->latest()->get();
+        $pages = SitePage::query()->where('is_published', true)->latest()->paginate(request()->input('per_page', 10));
 
-        return $this->successResponse(SitePageResource::collection($pages), 'Pages retrieved successfully.');
+        return $this->paginatedResponse(SitePageResource::collection($pages), 'Pages retrieved successfully.');
     }
 
     public function pageDetails(string $slug): JsonResponse
@@ -225,14 +225,14 @@ class HomeService
 
     public function allTeams(): JsonResponse
     {
-        $teams = Team::query()->where('is_published', true)->latest()->get();
+        $teams = Team::select('name','role','position','profile_image','social_image','social_link','bio','meta_title','meta_description','is_published')->where('is_published', true)->latest()->paginate(request()->input('per_page', 10));
 
-        return $this->successResponse(TeamResource::collection($teams), 'Team Members retrieved successfully.');
+        return $this->paginatedResponse(TeamResource::collection($teams), 'Team Members retrieved successfully.');
     }
 
     public function TeamDetails(string|int $id): JsonResponse
     {
-        $team = Team::query()->where('id', $id)->firstOrFail();
+        $team = Team::select('name','role','position','profile_image','social_image','social_link','bio','meta_title','meta_description','is_published')->where('id', $id)->firstOrFail();
 
         return $this->successResponse(new TeamResource($team), 'Team member details retrieved successfully.');
     }
