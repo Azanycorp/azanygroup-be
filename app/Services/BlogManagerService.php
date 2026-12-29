@@ -43,7 +43,7 @@ class BlogManagerService
             'total' => $total,
             'published' => $published,
             'draft' => $draft,
-            'blogs' => BlogResource::collection($blogs),
+            'blogs' => $this->paginatedResponse(BlogResource::collection($blogs),'Blogs'),
         ];
 
         return $this->successResponse($data, 'Blog posts retrieved successfully.');
