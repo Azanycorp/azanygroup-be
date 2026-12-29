@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('blogs', function (Blueprint $table) {
-          $table->renameColumn('content', 'long_description');
+            $table->renameColumn('content', 'long_description');
         });
     }
 

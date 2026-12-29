@@ -8,7 +8,9 @@ use App\Http\Requests\MediaRequest;
 use App\Http\Requests\NewPageRequest;
 use App\Http\Requests\NewSolutionRequest;
 use App\Http\Requests\OurServiceRequest;
+use App\Http\Requests\UpdateFaqRequest;
 use App\Http\Requests\UpdateInboxRequest;
+use App\Http\Requests\UpdateMediaRequest;
 use App\Http\Requests\UpdateOurServiceRequest;
 use App\Http\Requests\UpdatePageRequest;
 use App\Http\Requests\UpdateSolutionRequest;
@@ -72,7 +74,7 @@ class AdminController extends Controller
         return $this->adminService->getFaq($id);
     }
 
-    public function updateFaq(FaqRequest $request, int $id): JsonResponse
+    public function updateFaq(UpdateFaqRequest $request, int $id): JsonResponse
     {
         return $this->adminService->updateFaq($request, $id);
     }
@@ -176,7 +178,7 @@ class AdminController extends Controller
         return $this->mediaManagerService->getPhotoDetails($id);
     }
 
-    public function updatePhoto(MediaRequest $request, int $id): JsonResponse
+    public function updatePhoto(UpdateMediaRequest $request, int $id): JsonResponse
     {
         return $this->mediaManagerService->updatePhoto($request, $id);
     }

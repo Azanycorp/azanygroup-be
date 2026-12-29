@@ -9,6 +9,7 @@ use App\Http\Requests\FaqRequest;
 use App\Http\Requests\NewPageRequest;
 use App\Http\Requests\NewSolutionRequest;
 use App\Http\Requests\OurServiceRequest;
+use App\Http\Requests\UpdateFaqRequest;
 use App\Http\Requests\UpdateInboxRequest;
 use App\Http\Requests\UpdateOurServiceRequest;
 use App\Http\Requests\UpdatePageRequest;
@@ -36,7 +37,6 @@ use App\Traits\HttpResponses;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use App\Http\Requests\UpdateFaqRequest;
 
 class AdminService
 {
@@ -116,7 +116,7 @@ class AdminService
             'applications' => $counts->get(InboxCategory::APPLICATION->value, 0),
             'inquiries' => $counts->get(InboxCategory::INQUIRY->value, 0),
             'contact_us' => $counts->get(InboxCategory::CONTACT_US->value, 0),
-            'inbox' => $this->paginatedResponse(InboxResource::collection($inbox),'meesages'),
+            'inbox' => $this->paginatedResponse(InboxResource::collection($inbox), 'meesages'),
         ];
 
         return $this->successResponse($data, 'Inbox messages retrieved successfully.');
@@ -134,9 +134,10 @@ class AdminService
 
     public function deleteInboxMessage(int $id): JsonResponse
     {
-        $inbox = Inbox::query()->where('id', $id)->firstOrFail();       
+        $inbox = Inbox::query()->where('id', $id)->firstOrFail();
         $inbox->delete();
-        return $this->successResponse(null,'Inbox message deleted successfully.');
+
+        return $this->successResponse(null, 'Inbox message deleted successfully.');
     }
 
     public function updateInboxMessage(UpdateInboxRequest $request, int $id): JsonResponse
@@ -168,7 +169,7 @@ class AdminService
     // Faq section
     public function allFaq(Request $request): JsonResponse
     {
-         $total = Faq::query()->count();
+        $total = Faq::query()->count();
         $published = Faq::query()->where('is_published', true)->count();
         $draft = Faq::query()->where('is_published', false)->count();
 
@@ -192,10 +193,10 @@ class AdminService
             'total' => $total,
             'published' => $published,
             'draft' => $draft,
-            'faqs' => $this->paginatedResponse(FaqResource::collection($faqs),'faqs'),
+            'faqs' => $this->paginatedResponse(FaqResource::collection($faqs), 'faqs'),
         ];
 
-        return $this->successResponse($data,'Faq items retrieved successfully.');
+        return $this->successResponse($data, 'Faq items retrieved successfully.');
     }
 
     public function getFaq(int $id): JsonResponse
@@ -211,7 +212,7 @@ class AdminService
     public function updateFaq(UpdateFaqRequest $request, int $id): JsonResponse
     {
         $faq = Faq::query()->where('id', $id)->firstOrFail();
-       
+
         $faq->update([
             'question' => $request->question,
             'answer' => $request->answer,
@@ -276,7 +277,7 @@ class AdminService
             'total' => $total,
             'published' => $published,
             'draft' => $draft,
-            'services' => $this->paginatedResponse(OurServiceResource::collection($services),'our services'),
+            'services' => $this->paginatedResponse(OurServiceResource::collection($services), 'our services'),
         ];
 
         return $this->successResponse($data, 'Services retrieved successfully.');
@@ -385,7 +386,7 @@ class AdminService
             'total' => $total,
             'published' => $published,
             'draft' => $draft,
-            'solutions' => $this->paginatedResponse(SolutionResource::collection($solutions),'Solutions'),
+            'solutions' => $this->paginatedResponse(SolutionResource::collection($solutions), 'Solutions'),
         ];
 
         return $this->successResponse($data, 'Solutions retrieved successfully.');
@@ -493,12 +494,12 @@ class AdminService
                 }
             );
 
-        $pages = $query->latest()->paginate($request->input('per_page', 10));          
+        $pages = $query->latest()->paginate($request->input('per_page', 10));
         $data = [
             'total' => $total,
             'published' => $published,
             'draft' => $draft,
-            'pages' => $this->paginatedResponse(SitePageResource::collection($pages),'Pages collection'),
+            'pages' => $this->paginatedResponse(SitePageResource::collection($pages), 'Pages collection'),
         ];
 
         return $this->successResponse($data, 'Pages retrieved successfully.');

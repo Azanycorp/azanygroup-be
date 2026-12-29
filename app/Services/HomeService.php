@@ -225,14 +225,14 @@ class HomeService
 
     public function allTeams(): JsonResponse
     {
-        $teams = Team::select('name','role','position','profile_image','social_image','social_link','bio','meta_title','meta_description','is_published')->where('is_published', true)->latest()->paginate(request()->input('per_page', 10));
+        $teams = Team::query()->select('id', 'name', 'role', 'position', 'profile_image', 'social_image', 'social_link', 'bio', 'meta_title', 'meta_description', 'is_published')->where('is_published', true)->latest()->paginate(request()->input('per_page', 10));
 
         return $this->paginatedResponse(TeamResource::collection($teams), 'Team Members retrieved successfully.');
     }
 
     public function TeamDetails(string|int $id): JsonResponse
     {
-        $team = Team::select('name','role','position','profile_image','social_image','social_link','bio','meta_title','meta_description','is_published')->where('id', $id)->firstOrFail();
+        $team = Team::query()->select('id', 'name', 'role', 'position', 'profile_image', 'social_image', 'social_link', 'bio', 'meta_title', 'meta_description', 'is_published')->where('id', $id)->firstOrFail();
 
         return $this->successResponse(new TeamResource($team), 'Team member details retrieved successfully.');
     }

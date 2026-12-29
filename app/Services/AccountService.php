@@ -12,8 +12,8 @@ use App\Models\User;
 use App\Traits\HttpResponses;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 
 class AccountService
 {
@@ -92,7 +92,7 @@ class AccountService
     public function changePassword(UserResetPassRequest $request): JsonResponse
     {
         $user = User::query()->where('email', $request->email)->firstOrFail();
-        
+
         if (! Hash::check($request->old_password, $user->password)) {
             return $this->errorResponse(null, 'Old password does not match.', 400);
         }

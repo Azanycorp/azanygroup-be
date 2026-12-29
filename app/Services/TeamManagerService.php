@@ -42,7 +42,7 @@ class TeamManagerService
             'total' => $total,
             'published' => $published,
             'draft' => $draft,
-            'teams' => $this->paginatedResponse(TeamResource::collection($teams),'Teams collection'),
+            'teams' => $this->paginatedResponse(TeamResource::collection($teams), 'Teams collection'),
         ];
 
         return $this->successResponse($data, 'Team Members retrieved successfully.');

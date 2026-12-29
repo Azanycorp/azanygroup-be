@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('faqs', function (Blueprint $table) {
-             $table->boolean('is_published')->default(false);
-             $table->date('published_date')->nullable();
+            $table->boolean('is_published')->default(false);
+            $table->date('published_date')->nullable();
         });
     }
 
@@ -23,7 +23,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('faqs', function (Blueprint $table) {
-            $table->dropColumn(['published_date','is_published']);
+            $table->dropColumn(['published_date', 'is_published']);
         });
     }
 };

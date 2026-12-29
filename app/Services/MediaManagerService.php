@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Http\Requests\MediaRequest;
+use App\Http\Requests\UpdateMediaRequest;
 use App\Http\Resources\MediaRoomResource;
 use App\Models\MediaRoom;
 use App\Models\User;
@@ -11,7 +12,6 @@ use App\Traits\HttpResponses;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use App\Http\Requests\UpdateMediaRequest;
 
 class MediaManagerService
 {
