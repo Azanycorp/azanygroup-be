@@ -11,6 +11,7 @@ use App\Traits\HttpResponses;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use App\Http\Requests\UpdateMediaRequest;
 
 class MediaManagerService
 {
@@ -55,7 +56,7 @@ class MediaManagerService
         return $this->successResponse(null, 'Photo added successfully.');
     }
 
-    public function updatePhoto(MediaRequest $request, int $id): JsonResponse
+    public function updatePhoto(UpdateMediaRequest $request, int $id): JsonResponse
     {
         $media = MediaRoom::query()->where('id', $id)->first();
         if (! $media) {

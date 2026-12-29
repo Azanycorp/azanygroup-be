@@ -36,6 +36,7 @@ use App\Traits\HttpResponses;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use App\Http\Requests\UpdateFaqRequest;
 
 class AdminService
 {
@@ -131,6 +132,13 @@ class AdminService
         return $this->successResponse(new InboxResource($inbox), 'Inbox message retrieved successfully.');
     }
 
+    public function deleteInboxMessage(int $id): JsonResponse
+    {
+        $inbox = Inbox::query()->where('id', $id)->firstOrFail();       
+        $inbox->delete();
+        return $this->successResponse(null,'Inbox message deleted successfully.');
+    }
+
     public function updateInboxMessage(UpdateInboxRequest $request, int $id): JsonResponse
     {
         $inbox = Inbox::query()->where('id', $id)->first();
@@ -190,16 +198,16 @@ class AdminService
         return $this->successResponse(new FaqResource($faq), 'Faq item retrieved successfully.');
     }
 
-    public function updateFaq(FaqRequest $request, int $id): JsonResponse
+    public function updateFaq(UpdateFaqRequest $request, int $id): JsonResponse
     {
-        $faq = Faq::query()->where('id', $id)->first();
-        if (! $faq) {
-            return $this->errorResponse(null, 'Faq item not found.', 404);
-        }
+        $faq = Faq::query()->where('id', $id)->firstOrFail();
+       
         $faq->update([
             'question' => $request->question,
             'answer' => $request->answer,
             'section' => $request->section,
+            'is_published' => $request->is_published,
+            'published_date' => $request->is_published ? now() : null,
         ]);
         $this->createLog(auth()->user(), "Updated faq item with ID: $id");
 

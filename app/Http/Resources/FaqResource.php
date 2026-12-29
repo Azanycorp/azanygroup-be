@@ -23,6 +23,7 @@ class FaqResource extends JsonResource
             'section' => $this->section,
             'question' => $this->question,
             'answer' => $this->answer,
+            'published_date' => $this->published_date,
         ];
     }
 }

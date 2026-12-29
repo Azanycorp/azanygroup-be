@@ -41,6 +41,11 @@ class AdminController extends Controller
         return $this->adminService->inboxMessages($request);
     }
 
+    public function deleteInboxMessage(int $id): JsonResponse
+    {
+        return $this->adminService->deleteInboxMessage($id);
+    }
+
     public function getInboxMessage(int $id): JsonResponse
     {
         return $this->adminService->getInboxMessage($id);

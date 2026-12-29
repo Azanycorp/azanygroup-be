@@ -230,7 +230,7 @@ class HomeService
         return $this->successResponse(TeamResource::collection($teams), 'Team Members retrieved successfully.');
     }
 
-    public function TeamDetails(int $id): JsonResponse
+    public function TeamDetails(string|int $id): JsonResponse
     {
         $team = Team::query()->where('id', $id)->firstOrFail();
 
