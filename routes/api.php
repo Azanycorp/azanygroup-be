@@ -57,6 +57,7 @@ Route::prefix('admin')->middleware('auth:sanctum')->group(function (): void {
         Route::get('search', 'searchInbox');
         Route::get('inbox-messages', 'inboxMessages');
         Route::get('inbox-messages/{id}', 'getInboxMessage');
+        Route::delete('delete-messages/{id}', 'deleteInboxMessage');
         Route::put('inbox-messages/{id}', 'updateInboxMessage');
         Route::post('inbox-messages/{id}/notes', 'addNote');
 

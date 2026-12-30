@@ -43,7 +43,7 @@ class BlogManagerService
             'total' => $total,
             'published' => $published,
             'draft' => $draft,
-            'blogs' => BlogResource::collection($blogs),
+            'blogs' => $this->paginatedResponse(BlogResource::collection($blogs), 'Blogs'),
         ];
 
         return $this->successResponse($data, 'Blog posts retrieved successfully.');
@@ -104,7 +104,7 @@ class BlogManagerService
             'reading_time' => $request->reading_time,
             'featured_status' => $request->featured_status,
             'short_description' => $request->short_description ?? $blog->short_description,
-            'content' => $request->long_description ?? $blog->content,
+            'long_description' => $request->long_description ?? $blog->long_description,
             'category' => $request->category ?? $blog->category,
             'is_published' => $request->is_published ?? $blog->is_published,
         ]);

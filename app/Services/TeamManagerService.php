@@ -37,13 +37,12 @@ class TeamManagerService
                 }
             );
 
-        $teams = $query->latest()->get();
-
+        $teams = $query->latest()->paginate($request->input('per_page', 10));
         $data = [
             'total' => $total,
             'published' => $published,
             'draft' => $draft,
-            'teams' => TeamResource::collection($teams),
+            'teams' => $this->paginatedResponse(TeamResource::collection($teams), 'Teams collection'),
         ];
 
         return $this->successResponse($data, 'Team Members retrieved successfully.');
@@ -61,7 +60,6 @@ class TeamManagerService
 
     public function addTeam(NewMemberRequest $request, #[CurrentUser()] User $user): JsonResponse
     {
-
         Team::query()->create([
             'name' => $request->name,
         ]);
